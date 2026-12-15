@@ -1,8 +1,8 @@
 # Signs reference
 
-The rules for a detect report, then lookup lists for the rules in `SKILL.md`, under the same rule names. Read each list literally: a word on a list says nothing about its synonyms. People write everything listed here, so the rules under "Reading the signs" in `SKILL.md` apply to every entry.
+The steps for a detect report, then lookup lists for the rules in `SKILL.md`, under the same rule names. Read each list literally: a listed word covers its inflected forms (delved, fostering) and says nothing about its synonyms. People write everything listed here, so the rules under "Reading the signs" in `SKILL.md` apply to every entry.
 
-Source and licence: the lists and dates from "When each sign was common" to the end of this file, and the words and phrases that `SKILL.md` quotes from the same pages, are adapted from text by Wikipedia contributors. They were selected, regrouped, and reworded for use outside Wikipedia from the pages below as they stood on 2026-12-14, and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Source and licence: the lists and dates from "When each sign was common" to the end of this file are adapted from text by Wikipedia contributors. They were selected, regrouped, and reworded for use outside Wikipedia from the pages below as they stood on 2026-12-14, and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The "Detect report" section is under the MIT licence of the [repository](https://github.com/Dacomis/no-ai-writing-signs).
 
 - [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
 - [Wikipedia:Signs of AI writing/Style](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Style)
@@ -15,19 +15,57 @@ Source and licence: the lists and dates from "When each sign was common" to the 
 
 ## Detect report
 
-Rules for the report laid out under "Two jobs" in `SKILL.md`.
+Three steps build the report. Do the first two in your notes. The reply holds the report alone.
+
+### 1. Rule pass
+
+A first read surfaces the loudest signs and hides the rest, so work from each rule to the text. Take the rows below in order. For each rule, reread its entry in `SKILL.md` and its list in this file, go through the part of the text the row names, and note each hit with its quote, or "none". Where a shape is given in brackets, collect every instance of that shape first, then judge each one against the rule. The pass is complete when every rule named below has a note. For a text that is no reply or change note, the note for the last row is "not a reply".
+
+| Go through | Rules |
+|---|---|
+| Every word | Words to cut: the banned list, the overused-together list, the often-empty adverbs, the often-empty phrases |
+| Every sentence | Binary contrasts (each "not" and "rather than"); Negative listing; Throat-clearing openers; Faux-insight setups; Colon reveals (each colon); Rhetorical setups (each question); Interpretive metadiscourse; Importance puffery; Superficial analysis (each trailing `-ing` clause); Weasel attribution (each unnamed source); Vague association; Source narration; Hedging disclaimers; Fake-strong verbs; Reflexive triads (each run of three items); Brochure prose; Dramatic fragmentation (each fragment); Em dashes (count them); Chat residue |
+| The last lines of the text and of each section | Fake-profound kickers; Summary-recap endings |
+| Each heading, list, bold span, and table | Formatting slop (the case of each heading included); Stock outline (each heading, and each sentence that opens "Despite"); Stray Markdown |
+| The text as a whole | Synonym cycling; Robotic rhythm; Style shift |
+| Each bracket, token, link, and citation | Unfilled placeholders; Leaked citation markers; Tracking parameters; Unverifiable references |
+| The whole text, when it is a reply or change note | Customer-service voice; Canned assurance; Unanchored replies; Canned change notes |
+
+### 2. Sort and cluster
+
+- Sort each hit as generic or voiced by "Reading the signs" in `SKILL.md`. Drop every voiced hit, an often-empty adverb or phrase with no other within a few paragraphs, and anything on the do-not-flag list. From here on none of them is a hit, and none gets a mention.
+- Find the clusters among the hits that remain: three or more different rules within a few paragraphs. A chatbot leftover counts as a rule. A hit outside every cluster is isolated.
+- Stray Markdown and title-case headings depend on where the text will appear. While that is unknown, neither counts toward a cluster, and title-case headings outside a cluster are dropped. Stray Markdown outside a cluster stays a hit.
+
+### 3. Write the report
+
+```text
+Density, in one or two sentences: no cluster, or a cluster and where.
+
+Chatbot leftovers
+- "quoted text" (Rule name). Fix in a few words.
+
+Patterns
+- same form
+
+To verify
+- "citation or link". What to check.
+
+Close, in one or two sentences: the report settles nothing about who wrote the text. If it has entries, offer to edit them.
+```
+
+Every hit left after step 2 appears in the report: as an entry, inside the quote of another rule's entry, as a word in the Words to cut entry, in a count, or in the density sentence.
 
 - Omit an empty group. Inside a group, keep text order.
-- Give each quote one rule: the first in `SKILL.md` that fits.
-- When a rule fires more than twice, quote the first two and give the count.
-- An isolated finding gets no entry and no fix. The density sentence may name its rule: "No cluster. Two isolated patterns: Binary contrasts, Em dashes."
-- A voiced line gets no mention.
-- Put all vocabulary hits in one Patterns entry named Words to cut. Skip a lone often-empty adverb or phrase.
-- List Chatbot leftovers and To verify items wherever they appear, inside a cluster or outside one.
-- To verify holds citations and links only. The report does not fact-check claims.
-- When the destination is unknown, list Stray Markdown once, with the fix "convert if the destination does not render Markdown."
-- With no cluster and nothing for the other groups, the report is the density sentence and the close.
-- If nothing matches at all, reply only: "No signs from this skill found. That says nothing about who wrote the text."
+- An entry quotes the shortest span that shows its rule, so one sentence can supply several entries. When a rule fires more than twice, quote the first two and give the count.
+- Patterns holds hits from inside a cluster. Put all vocabulary hits there in one entry named Words to cut, each word once.
+- An isolated pattern gets no entry and no fix. The density sentence names its rule with a few quoted words: `No cluster. Two isolated patterns: Colon reveals ("The best part: it learns") and Weasel attribution ("experts agree").`
+- When two rules hit the same words, give the quote to the rule that says more about it. A rule about where a line sits (Fake-profound kickers, Summary-recap endings, Throat-clearing openers) comes before a rule about its wording. A pattern comes before Words to cut, and inside a cluster the word still goes in the Words to cut entry. "Stands as" and "serves as" go under Importance puffery when the sentence claims significance, and under Fake-strong verbs otherwise. A heading can hit three rules for three reasons, its `##` (Stray Markdown), its wording (Stock outline), and its capitals (Formatting slop), and each reason gets its own entry.
+- List Chatbot leftovers and To verify items wherever they appear, inside a cluster or outside one. To verify holds citations and links only. The report does not fact-check claims.
+- While the destination is unknown, Stray Markdown gets one entry, with the fix "convert if the destination does not render Markdown," only inside a cluster or beside another leftover. Anywhere else it gets no entry, no quote, and no rule name. After "No cluster." the density sentence says of it only this: "The Markdown syntax counts only where the destination does not render it." Title-case headings inside a cluster get one Formatting slop entry, with the fix "sentence case if the publication uses it."
+- The close leaves out the offer when the user has ruled out a rewrite.
+- With no entries, the report is the density sentence and the close.
+- With no hits left after step 2, reply only: "No signs from this skill found. That says nothing about who wrote the text."
 - If the user asks outright whether AI wrote the text, say first that the text alone cannot settle that, then give the report.
 
 ## When each sign was common
@@ -104,7 +142,7 @@ Literal senses stay: an underscore character or a film's underscore, a landscape
 
 **Chat residue.** I hope this helps; Of course!; Certainly!; You're absolutely right!; Would you like ...; is there anything else; let me know; a more detailed breakdown; here is a ...; check, verify, or confirm ... before publishing or submitting; Editor note; submission note; once confirmed; once available; after the draft is accepted; Delete this section before submission; as an AI language model; as a large language model; I cannot offer ..., but I can ...; up to my last training update; as of my last knowledge update; You said:; ChatGPT said:; Claude responded:. Also an echoed prompt, step-by-step coaching addressed to the user, and instructions left in comments such as `<!-- LEAD: expand to two paragraphs once the body exists -->`.
 
-**Unfilled placeholders.** Slots: [Your Name]; [Year]; [Article Title 1]; [Your Email Address]; [link to the revised article]; (Add your channel URL here); (If available); Evidence to be supplied: [...]; `<!-- Add if available with citation -->`. Dates: 2025-XX-XX; 2022-11-XX. URLs: INSERT_SOURCE_URL_30; INSERT_WEBSITE_URL_HERE; PASTE_YOUTUBE_VIDEO_URL_HERE; SOURCE_PUBLISHER; url=URL; example.com/source1; example.com/article; example.com/news. The bare example.com domain is a legitimate placeholder, and standard templates ship with slots. Text that stops mid-sentence can also come from a bad paste.
+**Unfilled placeholders.** Slots: [Your Name]; [Year]; [Article Title 1]; [Your Email Address]; [link to the revised article]; (Add your channel URL here); (If available); Evidence to be supplied: [...]; `<!-- Add if available with citation -->`. Dates: 2025-XX-XX; 2022-11-XX. URLs: INSERT_SOURCE_URL_30; INSERT_WEBSITE_URL_HERE; PASTE_YOUTUBE_VIDEO_URL_HERE; SOURCE_PUBLISHER; url=URL; example.com/source1; example.com/article; example.com/news. A link to a page on a reserved example domain (example.com, example.org, example.net), offered as a source in a draft meant for readers, is a placeholder. The same domain inside a template or documentation the writer is building is a slot doing its job, and is no finding. A placeholder link that carries a tracking parameter loses the parameter and is otherwise left as it is. Standard templates ship with slots. Text that stops mid-sentence can also come from a bad paste.
 
 **Leaked citation markers.** ChatGPT: `:contentReference[oaicite:0]{index=0}`; `oai_citation`; `[oai_citation:0‡example.org]`; `citeturn0search0`; `turn0search1`; `citeturn0news0`; `citeturn1file0`; `iturn0image0`; a source name with a counter, such as `Wikipedia+1`; `({"attribution":{"attributableIndex":"1009-1"}})`. Gemini: `[cite: 17]`; `[cite: 19, 20, 21]`; `[span_1](start_span)` and `[span_1](end_span)`; text wrapped in `<mark>` tags. Grok: `<grok-card data-id="..." data-type="citation_card">`; `grok_render_citation_card_json=`. DeepSeek: `【85†L261-269】`. Perplexity: `[attached_file:1]`; `[web:1]`; a URL containing `ppl-ai-file-upload`. Source unknown: `:::writing{variant="document" id="68427"}` with a closing `:::`. Any tool: a stray `↩` beside a footnote.
 

@@ -12,19 +12,19 @@ An edit also deletes leaked citation markers and tracking parameters, which are 
 
 ## How it differs from no-ai-slop
 
-The base is upstream's: the two modes, the rules for preserving the writer's voice, the ban on invented facts, the patterns, and the word lists. Every upstream banned word, filler adverb, filler phrase, and pattern name is kept.
+The base is upstream's: the two jobs, the rules for preserving the writer's voice, the ban on invented facts, the patterns, and the word lists. Every upstream banned word, adverb, phrase, and pattern name is kept. Upstream calls the jobs modes and the adverbs and phrases filler. The skill calls the last two often-empty.
 
 Some upstream text was shortened to make room. Six principles are folded into neighbouring rules: Front-load only when it improves clarity; Untangle sentences without flattening the cadence; Always show, don't tell; Protect the specific fact; Preserve useful edge and character; Know the job. The folded versions are shorter, and some of upstream's examples and explanatory sentences are gone.
 
 Seven upstream rules are softer here:
 
 - Banned words are banned in the figurative sense. A literal or technical use stays, such as a test harness or robust statistics.
-- Every pattern rule applies to generic prose only. A line that carries the writer's voice stays as written. Upstream's pattern rules have no such exception.
+- Every pattern rule applies to generic prose only. A line that carries the writer's voice stays as written, listed words included. Upstream's rules have no such exception.
 - A binary contrast stays when it answers a claim made in the draft or in the message it replies to.
 - A colon after a full clause counts as ordinary punctuation. Upstream keeps colons for lists, labels, and quotes.
 - "Never let inanimate things do human verbs" is now "When a person acted, name the person."
 - A piece of 100 words or more keeps up to two em dashes. Upstream allows one or two only where they clearly beat other punctuation. Shorter copy still gets none.
-- A detect report lists patterns only where they cluster, quotes the first two hits for a rule and counts the rest, and skips a lone filler adverb or phrase. Upstream names every pattern.
+- A detect report lists patterns only where they cluster, quotes the first two hits for a rule and counts the rest, and skips a lone often-empty adverb or phrase. It names a pattern outside a cluster in its opening sentence and gives it no entry. Upstream names every pattern.
 
 The skill adds the signs Wikipedia documents and upstream lacks:
 
@@ -40,14 +40,14 @@ It also carries Wikipedia's cautions as rules the agent must follow:
 - A sign is evidence to weigh. One or two can be coincidence. A cluster carries weight, and the skill defines one as three or more different rules firing within a few paragraphs. A detect report lists patterns only from inside a cluster.
 - People write every one of these patterns. A joke, a spoken aside, or repetition built to make a point is the writer's voice, and the skill neither edits nor reports it.
 - The skill names the signs present. It never states or implies who or what wrote a text.
-- Correct grammar, formal style, a lone transition word, curly quotes, and one or two em dashes are on a list of things the skill does not flag.
+- Correct grammar, formal style, a lone transition word, curly quotes, and one or two em dashes in a piece of 100 words or more are on a list of things the skill does not flag.
 - Signs go out of date. Wikipedia now files em-dash overuse and blatant puffery under historical signs and names newer ones. `signs.md` has the years. No rule changes by era.
 
 Two of Wikipedia's notes are set aside. The page says that text written before 30 November 2022 can be treated as not AI-generated. The skill draws no conclusion from a date, because that would be a verdict on who wrote the text. The page also calls itself descriptive, a record of observations, and the skill uses those observations as editing rules.
 
-Two upstream gaps are closed. Detect mode has a fixed report layout and a case for finding nothing. `SKILL.md` states that it depends on `eval.md` and says what to do if that file is missing.
+Two upstream gaps are closed. Detect has a fixed report layout and a case for finding nothing. `SKILL.md` states that it depends on `eval.md` and says what to do if that file is missing.
 
-## The two modes
+## The two jobs
 
 Edit is the default. Give the skill a draft:
 
@@ -63,11 +63,11 @@ For detect, ask whether a text shows the signs:
 /no-ai-writing-signs check this for AI-writing signs: (the text)
 ```
 
-It returns a report and does not rewrite anything. On a text with no cluster and no chatbot leftovers, the report is a sentence or two.
+It returns a report and does not rewrite anything. Before writing the report, the agent takes every rule in turn and notes what it finds. When no pattern clusters and the text has no chatbot leftovers, the report has no entries and runs to two to four sentences. A To verify list follows if the text has citations or links.
 
 ## Example
 
-The reports below were written by hand to show the layout. A real run will word things differently.
+The two replies below are real: each came from one run of the skill on 2026-12-15, by an agent that had no web access, and is shown as raw text. Another run will word things differently and can split the quotes differently.
 
 Input:
 
@@ -79,64 +79,83 @@ details about her early career are limited, she likely began in industry.
 Source: https://example.org/profile?utm_source=chatgpt.com
 ```
 
-Detect:
+Detect, asked "Check this for AI-writing signs":
 
 ```text
-A cluster: six signs in a short bio, two of them chatbot leftovers.
+One cluster, and it covers the whole text: eight different rules fire in one short paragraph.
 
 Chatbot leftovers
-- "Certainly! Here is the bio you asked for." (Chat residue). Delete.
-- "?utm_source=chatgpt.com" (Tracking parameters). Strip it, then open the link and confirm it supports the bio.
+- "Certainly!" (Chat residue). Delete.
+- "Here is the bio you asked for." (Chat residue). Delete.
+- "https://example.org/profile" (Unfilled placeholders). Replace with the real source page.
+- "utm_source=chatgpt.com" (Tracking parameters). Strip it from the link.
 
 Patterns
-- "is associated with the university's robotics program" (Vague association). Say what she does there.
-- "has been featured in Wired and other major outlets" (Source narration). Say what Wired reported, or cut.
-- "highlighting her commitment to innovation" (Superficial analysis). Cut.
-- "While specific details about her early career are limited, she likely began in industry" (Hedging disclaimers). Cut the guess.
+- "is associated with" (Vague association). State her actual role in the program.
+- "has been featured in Wired" (Source narration). Say what Wired reported and cite it.
+- "other major outlets" (Weasel attribution). Name the outlets or cut.
+- "highlighting her commitment to innovation" (Superficial analysis). Cut the clause.
+- "While specific details about her early career are limited, she likely began in industry" (Hedging disclaimers). Cut the guess, or state what is known.
 
-People write all of these patterns, so this report settles nothing about who wrote the bio. Want me to edit it?
+To verify
+- "https://example.org/profile?utm_source=chatgpt.com". I could not open it here. example.org is a reserved example domain, so confirm the real page exists and supports the bio.
+
+This report settles nothing about who wrote the text. I can edit these entries if you want.
 ```
 
-Edit:
+Edit, asked "Edit this bio for our lab's staff page":
 
 ```text
-Dr. Lena Ortiz is associated with the university's robotics program.
+This is not ready to publish yet. The source link points to example.org, a reserved placeholder domain, so the bio has no real source, and two of its sentences need facts only you can supply.
+
+**Edited draft**
+
+Dr. Lena Ortiz is associated with the university's robotics program. Her work has been featured in Wired.
+
 Source: https://example.org/profile
 
-What changed
-- Cut the opening line, which was addressed to whoever asked for the bio.
-- Cut the line about Wired, "highlighting her commitment to innovation," and the guess about her early career. None had a fact behind it.
-- Removed the tracking parameter from the link.
+**What changed**
 
-Needs from you
-- What is her role in the robotics program? "Associated with" hides it.
-- What did Wired report? I cut that line until it can say.
-- Open the profile link and confirm it supports the bio. It carried a tracking parameter, so it may never have been opened.
+- Deleted "Certainly! Here is the bio you asked for." It speaks to the person who requested the bio, not to readers of the staff page.
+- Cut "and other major outlets, highlighting her commitment to innovation." The other outlets are unnamed, and the closing clause states no fact about her work.
+- Cut "While specific details about her early career are limited, she likely began in industry." The draft has no fact about her early career, only a guess.
+- Removed `?utm_source=chatgpt.com` from the source link.
+- Left "is associated with the university's robotics program" as written, because the draft does not say what her role is.
+
+**Needs from you**
+
+1. Her role. What is her title, what does she do in the robotics program, and since when? That replaces "is associated with."
+2. The Wired coverage. Which piece was it, and what work did it cover? If you want the other outlets back, send their names.
+3. Her early career. If you know where she started, send it and I'll add a sentence. Otherwise it stays out.
+4. The source link. Send the real URL, or tell me to drop the line if the staff page doesn't carry sources. I could not open any link from here, so check the real one opens the page you mean.
 ```
+
+The link is on a reserved example domain, so the skill treats it as a placeholder. That is why the edit opens by saying the bio is not ready to publish.
 
 ## Install
 
-Clone the repository and make sure the Claude skills directory exists:
+Clone the repository:
 
 ```sh
 git clone https://github.com/Dacomis/no-ai-writing-signs
 cd no-ai-writing-signs
-mkdir -p ~/.claude/skills
 ```
 
 Then either copy the skill folder:
 
 ```sh
+mkdir -p ~/.claude/skills
 cp -r skills/no-ai-writing-signs ~/.claude/skills/
 ```
 
 Or symlink it, so that `git pull` updates the installed skill:
 
 ```sh
-ln -s "$PWD/skills/no-ai-writing-signs" ~/.claude/skills/no-ai-writing-signs
+mkdir -p ~/.claude/skills
+ln -sfn "$PWD/skills/no-ai-writing-signs" ~/.claude/skills/no-ai-writing-signs
 ```
 
-Use one of the two. Keep the three files together.
+Use one of the two. Either can be run again to update or repair the install. To change from a copy to the symlink, or back, delete `~/.claude/skills/no-ai-writing-signs` first. Keep the three files together.
 
 The skill covers what no-ai-slop covers, so one of the two is enough. Its description asks Claude to prefer it when both are installed. That preference has not been tested.
 
@@ -144,14 +163,15 @@ The skill covers what no-ai-slop covers, so one of the two is enough. Its descri
 
 - [`SKILL.md`](skills/no-ai-writing-signs/SKILL.md) contains the rules and the workflow. The agent reads it on every run.
 - [`eval.md`](skills/no-ai-writing-signs/eval.md) contains the checks the skill runs on its own output. The agent reads it on every run.
-- [`signs.md`](skills/no-ai-writing-signs/signs.md) contains the rules for a detect report, the full phrase lists, the leaked-marker strings for each chatbot, and the years each sign was common. The agent opens it for every detect request. In an edit it opens the file when the draft is a reply or change note, has citations or links, or holds markup it cannot place, or when the user asks when or in which tool a sign was common.
+- [`signs.md`](skills/no-ai-writing-signs/signs.md) contains the steps and the layout for a detect report, the full phrase lists, the leaked-marker strings for each chatbot, and the years each sign was common. The agent opens it for every detect request. In an edit it opens the file when the draft is a reply or change note, has citations or links, or holds markup it cannot place, or when the user asks when or in which tool a sign was common.
 - [`COVERAGE.md`](COVERAGE.md) maps the catalogue to the skill, sign by sign.
 - [`research/`](research/) holds the notes the skill was built from. The raw page scrapes and the clone of upstream are not included. The notes give the page URLs, the revision ids, and the upstream commit.
 
 ## Limits
 
 - The skill cannot tell who wrote a text, and its reports say so.
-- A detect report is quiet on purpose. It lists patterns only where they cluster and leaves voiced lines alone, so it will pass over a sign that stands by itself.
+- A detect report is quiet on purpose. It gives entries only to patterns that cluster. A pattern outside a cluster is named in one sentence with no fix, and a voiced line is not mentioned. A chatbot leftover is listed wherever it appears.
+- A detect run takes every rule in turn before it reports, and it can still miss a sign.
 - The agent judges which lines are generic and which are voiced, and two runs can judge differently.
 - The word and phrase lists are English only.
 - The catalogue describes informational writing. It leaves out signs specific to fiction, and so does the skill.
@@ -173,18 +193,21 @@ The added signs come from pages written by Wikipedia contributors:
 - [Wikipedia:WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup)
 - [AI slop](https://en.wikipedia.org/wiki/AI_slop)
 
-The rule descriptions in the skill are written in new words. The word lists, the phrase lists, and the quoted examples come from those pages.
+The rule descriptions for those signs are written in new words. The words and phrases added to upstream's lists, the lists in `signs.md`, and the quoted examples come from those pages.
 
 ## Licence
 
-Two licences apply.
+Two licences apply. The split below is the maintainers' reading of them, and it has had no legal review.
 
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) covers the material adapted from Wikipedia:
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) covers the material adapted from the Wikipedia pages listed under Credits. The full licence text is in [LICENSE-CC-BY-SA-4.0](LICENSE-CC-BY-SA-4.0). That material sits in six files.
 
-- [`research/wikipedia-signs.md`](research/wikipedia-signs.md), a section-by-section paraphrase of the pages with quoted examples.
-- The lists and dates in [`signs.md`](skills/no-ai-writing-signs/signs.md), from "When each sign was common" to the end of the file.
-- The words, phrases, and headings from those pages that `SKILL.md`, `eval.md`, and `COVERAGE.md` quote.
+- [`research/wikipedia-signs.md`](research/wikipedia-signs.md), all of it. It paraphrases the pages section by section and reproduces their word lists and quoted examples.
+- [`signs.md`](skills/no-ai-writing-signs/signs.md), from "When each sign was common" to the end of the file.
+- [`SKILL.md`](skills/no-ai-writing-signs/SKILL.md), in four parts. The first is the sections Reading the signs, Chatbot leftovers, References and links, and Replies and change notes. The second is the patterns Vague association, Source narration, Hedging disclaimers, Reflexive triads, Brochure prose, Stock outline, and Style shift. The third is the "Overused together" list and the banned words from "testament" to the end of that list. The fourth is the words and examples added from the pages to upstream's rules and principles, which [COVERAGE.md](COVERAGE.md) traces in its rows marked "merged" and in row 66.
+- [`eval.md`](skills/no-ai-writing-signs/eval.md), in the checks under Reading the signs, Chatbot leftovers, References and links, and Replies and change notes, and in checks 5, 6, 7, and 13 under Patterns to cut.
+- [COVERAGE.md](COVERAGE.md), in the "Wikipedia sign" and "Caveat" columns and in the words the last column quotes from the pages.
+- This README, in the sentence quoted from Wikipedia under "What an edit does".
 
-That material is by Wikipedia contributors, from the pages listed under Credits, at the revisions recorded in `research/wikipedia-signs.md`. It was selected, paraphrased, regrouped, and generalised for use outside Wikipedia. If you reuse it, keep the attribution and the licence.
+That material is by Wikipedia contributors, at the revisions recorded in `research/wikipedia-signs.md`. It was selected, paraphrased, regrouped, and generalised for use outside Wikipedia. If you reuse it, keep the attribution and the licence. Each of those files carries its own notice.
 
-MIT covers everything else. See [LICENSE](LICENSE), which keeps upstream's copyright notice.
+MIT covers everything else, including the text that comes from no-ai-slop, the "Detect report" section of `signs.md`, and the files under `research/` not named above. See [LICENSE](LICENSE), which keeps upstream's copyright notice.

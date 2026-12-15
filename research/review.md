@@ -1,5 +1,7 @@
 # Independent review of no-ai-writing-signs
 
+Note: this review is a record of the files as they stood before the first fix round. The files have changed since, so line numbers and quoted wording may no longer match the current files, and the scratch directories and raw scrapes cited here are not part of the repository.
+
 **Verdict: PASS WITH FIXES.**
 
 Reviewed on 2026-12-14 by an agent that did not write the skill. The skill behaved well in ten of ten runs on the points that matter most: no run gave an authorship verdict, no edit invented a fact, and the false-positive text came back clean. Six things should be fixed before the repository is public. Two concern the repository (licence scope, dead pointers and one false README claim) and four concern rules that pull against each other and showed up in the runs.

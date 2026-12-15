@@ -1,6 +1,17 @@
 # Coverage of Wikipedia's catalogue
 
-This table maps every sign in `research/wikipedia-signs.md` to the place where the skill handles it. The chart was taken from Wikipedia on 2026-12-14. Sign names are Wikipedia's headings, except rows 43 to 50, which are bullets on the page and carry the chart's names. The headings are Wikipedia contributors' text, used under CC BY-SA 4.0. The README's licence section has the details.
+This table maps every sign in `research/wikipedia-signs.md` to the place where the skill handles it. The chart was taken from Wikipedia on 2026-12-14. Sign names are Wikipedia's headings, except rows 43 to 50, which are bullets on the page and carry the chart's names.
+
+Source and licence: the "Wikipedia sign" and "Caveat" columns, and the words the last column quotes from the pages, are adapted from text by Wikipedia contributors. They are available under [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0). The rest of this file is under the MIT [LICENSE](LICENSE). The pages:
+
+- [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
+- [Wikipedia:Signs of AI writing/Style](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Style)
+- [Wikipedia:Signs of AI writing/Markup](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Markup)
+- [Wikipedia:Signs of AI use in comments](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_use_in_comments)
+- [Wikipedia:Don't be quick to assume that text is AI-generated](https://en.wikipedia.org/wiki/Wikipedia:Don%27t_be_quick_to_assume_that_text_is_AI-generated)
+- [Wikipedia:Large language models](https://en.wikipedia.org/wiki/Wikipedia:Large_language_models)
+- [Wikipedia:WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup)
+- [AI slop](https://en.wikipedia.org/wiki/AI_slop)
 
 Four outcomes appear in the tables. "New rule" means upstream no-ai-slop had nothing for the sign and the skill adds a rule. "Merged" means the sign is folded into an upstream pattern, which is kept and extended with Wikipedia's wording or caveats. "Operating rule" means the entry is guidance on how to use the signs, and the skill carries it as an instruction. "Dropped" means the skill leaves it out, and the last column gives the reason.
 
@@ -40,12 +51,12 @@ The sign tables have 142 rows: 73 new rule, 31 merged, 19 operating rule, 19 dro
 
 | # | Wikipedia sign | Outcome | Where handled, or why dropped |
 |---|---|---|---|
-| 19 | Title case in section headings | merged | Upstream pattern, kept: Formatting slop. |
+| 19 | Title case in section headings | merged | Upstream pattern, kept: Formatting slop. When the publication's style is unknown, signs.md has a detect report list title case only inside a cluster. |
 | 20 | Overuse of boldface | merged | Formatting slop. |
 | 21 | Inline-header vertical lists | merged | Formatting slop (bullets that open with a bold label and a colon). |
 | 22 | Incorrect heading levels | merged | Formatting slop, signs.md: a heading that repeats the title, several top-level headings, a skipped level. |
 | 23 | Emoji at the start of headings or list entries | merged | Formatting slop. |
-| 24 | Curly quotation marks and apostrophes | operating rule | Reading the signs lists curly quotes under "Do not flag." signs.md says to make mixed quotes consistent. |
+| 24 | Curly quotation marks and apostrophes | operating rule | Reading the signs lists curly quotes under "Do not flag." signs.md says to make mixed curly and straight quotes match the destination. |
 
 ## Communication intended for the user
 
@@ -64,7 +75,7 @@ The sign tables have 142 rows: 73 new rule, 31 merged, 19 operating rule, 19 dro
 
 | # | Wikipedia sign | Outcome | Where handled, or why dropped |
 |---|---|---|---|
-| 33 | Use of Markdown | new rule | Stray Markdown, generalised to Markdown syntax in any destination that does not render it. |
+| 33 | Use of Markdown | new rule | Stray Markdown, generalised to Markdown syntax in any destination that does not render it. When the destination is unknown, signs.md has a detect report list it only inside a cluster or beside another leftover. |
 | 34 | Exposed internal data structure or citation markup | new rule | Leaked citation markers. |
 | 35 | Nonexistent categories and templates | dropped | Depends on Wikipedia's category and template system. Wikipedia gives no plain-prose counterpart. |
 
@@ -115,7 +126,7 @@ Generalised to commit messages, changelogs, and the skill's own What changed sec
 | 59 | Pre-placed maintenance templates | dropped | An artefact of Wikipedia's draft review templates. Wikipedia gives no prose counterpart. |
 | 60 | Canned user pages | new rule | Stock outline (a profile built from "About Me" and "Let's Connect!"). |
 | 61 | Permissions gaming | dropped | Account behaviour across many edits. Nothing in a single text shows it. |
-| 62 | Differences between LLMs | operating rule | Carried as a note and a lookup only. Reading the signs says to judge a sign by what it does to the sentence, and signs.md has the per-tool notes. No rule changes by tool. |
+| 62 | Differences between LLMs | operating rule | Two instructions carry it. Reading the signs says to judge a sign by what it does to the sentence, never by one character or word. SKILL.md sends the agent to the per-tool notes in signs.md when the user asks in which tool a sign was common. No rule changes by tool. |
 | 63 | Biases in content | dropped | Wikipedia gives no textual trigger, and bias cannot be checked from one draft. |
 
 ## Signs of human writing
@@ -145,7 +156,7 @@ Wikipedia lists these without separate headings. All are carried in the "Do not 
 
 | # | Wikipedia sign | Outcome | Where handled, or why dropped |
 |---|---|---|---|
-| 75 | Promotional and advertisement-like language | new rule | Brochure prose. Its words are also in Words to cut. |
+| 75 | Promotional and advertisement-like language | new rule | Brochure prose. Most of its words are also in Words to cut. "Breathtaking," "in the heart of," "natural beauty," "exemplifies," and "featuring" are under Brochure prose alone. |
 | 76 | Statements about knowledge cutoffs | new rule | Chat residue, signs.md. |
 | 77 | Section summaries | merged | Upstream pattern, kept: Summary-recap endings. "In summary" and section-closing restatements added. |
 | 78 | Prompt refusal | new rule | Chat residue ("As an AI language model"). |
@@ -235,10 +246,10 @@ Wikipedia's notes on using the catalogue, from the chart's "Caveats and how to u
 | C4 | Do not rely on AI-detection tools | operating rule | Two jobs: no score, and "AI detectors guess." |
 | C5 | Do not over-trust your own judgment | operating rule | Reading the signs: never state or imply who or what wrote a text. |
 | C6 | Regression to the mean: specific facts become generic praise | operating rule | Upstream principles, kept: Be concrete and specific, Use the portability test. |
-| C7 | Signs shift between model generations | operating rule | Carried as a note and a lookup only. Reading the signs says signs go out of date and tells the agent to judge a sign by what it does to the sentence. signs.md, "When each sign was common," has the years. No rule changes by era. |
+| C7 | Signs shift between model generations | operating rule | Two instructions carry it. Reading the signs says signs go out of date and tells the agent to judge a sign by what it does to the sentence. SKILL.md sends the agent to the years in signs.md, "When each sign was common," when the user asks when a sign was common. No rule changes by era. |
 | C8 | Ask the writer before accusing | operating rule | Reading the signs. Needs from you. |
 | C9 | Read word lists literally and keep literal senses | operating rule | Words to cut: the literal and technical carve-out, and "never trade one listed word for another." |
-| C10 | The only unambiguous signs are leaked tokens | operating rule | Chatbot leftovers form their own group at the top of a detect report. |
+| C10 | The only unambiguous signs are leaked tokens | operating rule | Chatbot leftovers form their own group in a detect report, the first after the density sentence, and are listed inside a cluster or outside one. |
 | C11 | Use a sign in its stated direction only | dropped | Wikipedia's example concerns account behaviour (row 61). |
 | C12 | The catalogue fits informational writing and leaves out fiction | dropped | The README states it under "Limits." No rule tells the agent to treat fiction differently. |
 | C13 | The catalogue is descriptive: it records observations and is no guide to how to write | dropped | The skill does the opposite on purpose and turns the observations into editing rules. Fixing the substance first, under Reading the signs, is its answer to the risk the caveat names. |

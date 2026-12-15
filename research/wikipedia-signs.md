@@ -2,7 +2,7 @@
 
 Retrieved: 2026-12-14, with the firecrawl CLI (markdown, main content only). The raw scrapes are not included in this repository. The URL and revision id of each page, in the table below, identify the text that was read.
 
-Licence: Wikipedia text is licensed CC BY-SA 4.0. This file paraphrases it. Word lists are reproduced as facts, and the short quoted snippets are examples that Wikipedia editors collected from real edits. Anything built from this file should credit Wikipedia contributors and link the source pages.
+Source and licence: this file is adapted from text by Wikipedia contributors, on the pages in the table below at the revisions listed. It paraphrases the pages, and it reproduces their word lists and short quoted snippets, which are examples that Wikipedia editors collected from real edits. The whole file is available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Anything built from it should credit Wikipedia contributors, link the source pages, and carry the same licence.
 
 ## Sources
 

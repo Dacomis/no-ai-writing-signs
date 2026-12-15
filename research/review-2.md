@@ -1,5 +1,7 @@
 # Second independent review of no-ai-writing-signs
 
+Note: this review is a record of the files as they stood after the first fix round, as first published. The files have changed since, so line numbers and quoted wording may no longer match the current files, and the scratch directories and raw scrapes cited here are not part of the repository.
+
 **Verdict: GO WITH NOTES.**
 
 Reviewed on 2026-12-14 by an agent that wrote neither the skill nor the fixes. This review covers the files as they stood after the fixes to `research/review.md`. The seven reviewed files had the same checksums at the end of the review as at the start.

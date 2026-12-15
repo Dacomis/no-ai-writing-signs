@@ -330,38 +330,7 @@ Observations only.
 27. **P17 is narrow**: emoji only in headings, bold only mid-sentence, bullets, tiny sections. It says nothing about heading capitalisation, tables, horizontal rules, or chat-interface residue.
 28. **Whole classes of tell are absent**, as far as upstream's text goes: residue of a chat exchange (greetings, offers of further help, disclaimers), leftover markup or placeholder text, fabricated or broken references, promotional and travel-brochure register, grouping in threes, and formulaic "challenges and outlook" sections. I list these from general knowledge of what such catalogues contain, not from reading the Wikipedia pages in this task; treat them as pointers to verify, not as a gap analysis.
 
-## 11. Installed copy at `~/.claude/skills/no-ai-slop`
-
-Read-only comparison with `diff -u`; nothing was modified. **It differs from upstream. It is an older version**, file mtimes 2026-08-05, about four weeks before the cloned commit.
-
-| File | Upstream | Installed |
-|---|---|---|
-| SKILL.md | 97 lines, 1,715 words, 10,853 bytes | 93 lines, 1,563 words, 9,901 bytes |
-| eval.md | 43 lines, 504 words, 3,214 bytes | 42 lines, 486 words, 3,077 bytes |
-| `agents/openai.yaml` | present | absent |
-
-Frontmatter is identical. Differences:
-
-**SKILL.md — installed copy lacks three items upstream has:**
-- E11 "Use the portability test."
-- E12 "Always show, don't tell the reader what to think."
-- P7 "Interpretive metadiscourse."
-
-So the installed copy has 15 principles and 17 patterns against upstream's 17 and 18. Word lists W1–W3 are identical.
-
-**SKILL.md — Workflow step 2 differs:**
-- Upstream: "Identify the core point and the voice traits to preserve: vocabulary, cadence, bluntness, humor, uncertainty, digressions. If you cannot identify the core point, ask the user."
-- Installed: "Identify the core point and 3-5 voice signals to preserve, such as vocabulary, cadence, bluntness, humor, uncertainty, or digressions. Keep this note internal. If you cannot identify the core point, ask the user."
-
-**eval.md:**
-- Installed lacks the portability-test check (upstream Editing principles 8) and the interpretive-metadiscourse check (upstream Patterns 4); later checks are renumbered.
-- Installed has one extra Final read check that upstream dropped: "Was the edit checked directly against this file without requiring separate editor and evaluator agents?"
-
-These match the cloned commit's subject line ("Drop planning ritual and process self-check"), which accounts for the Workflow step 2 wording and the removed Final read check. The three added rules arrived in some commit between the installed version and the clone; the shallow clone cannot say which.
-
-Consequence for the build: base the derivative on the clone, not on the installed copy.
-
-## 12. Not verified
+## 11. Not verified
 
 - History before commit `000650b` (shallow clone).
 - That the `npx skills add` command and the paste-to-agent install route work; neither was run.

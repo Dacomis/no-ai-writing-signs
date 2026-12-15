@@ -1,6 +1,6 @@
 # No AI writing signs eval
 
-Use this after an edit, or before returning a detect report. Answer each check with pass, fail, or not applicable. If any check fails, fix the output before returning it. Each section is named for the section of `SKILL.md` that holds its rules, so a failed check points to its rule. The Detect report checks point to Two jobs in `SKILL.md` and to "Detect report" in `signs.md`.
+Use this after an edit, or before returning a detect report. Answer each check with pass, fail, or not applicable. If any check fails, fix the output before returning it. Each section is named for the section of `SKILL.md` that holds its rules, so a failed check points to its rule. The Detect report checks point to Two jobs in `SKILL.md` and to the three steps under "Detect report" in `signs.md`.
 
 For detect requests, run only the Reading the signs and Detect report sections.
 
@@ -32,9 +32,9 @@ For detect requests, run only the Reading the signs and Detect report sections.
 
 ## Words to cut
 
-1. Are banned words removed, except in a literal or technical sense or inside quotations, code, names, and titles?
+1. Are banned words removed, except in a literal or technical sense, in a voiced line, or inside quotations, code, names, and titles?
 2. Are the overused-together words thinned where three or more sat within a few paragraphs, except in a literal or technical sense, with no listed word traded for another?
-3. Are filler phrases and often-empty adverbs removed where they add nothing, and kept where they carry the writer's voice?
+3. Are often-empty adverbs and phrases removed where they add nothing, and kept where they carry the writer's voice?
 
 ## Patterns to cut
 
@@ -68,18 +68,22 @@ These checks apply to generic prose. A voiced line passes as written.
 
 ## Replies and change notes
 
-1. In a reply, is each customer-service phrase or canned assurance replaced by a specific the draft or the user stated, or else cut or left as written and listed under Needs from you?
-2. Does the reply answer the point the other person raised, using only what the draft or the user stated?
+1. In a reply, is each customer-service phrase or canned assurance replaced by a specific the draft or the user stated, or else listed under Needs from you and cut where the reply still answers the message without it?
+2. Does the reply answer the point the other person raised, using only what the draft or the user stated, and conceding only what the writer conceded?
 3. Does every change note, including What changed, name what changed instead of praising the result?
 
 ## Detect report
 
-1. Does the report follow the layout: one or two sentences on density, Chatbot leftovers, Patterns, To verify, a close of one or two sentences, with empty groups omitted?
-2. Does each finding give the quoted text, one rule name, and a short fix, in text order inside its group, with repeats counted?
-3. Does every Patterns entry come from inside a cluster, with isolated patterns given no entry and no fix?
-4. Are all vocabulary hits in one entry named Words to cut, and does To verify hold only citations and links?
-5. Is the draft left unrewritten?
-6. If nothing matched, is the reply only "No signs from this skill found. That says nothing about who wrote the text."?
+1. Does the rule pass have a note, hits or "none", for every rule named in the table in `signs.md`: the four word lists, every pattern, every leftover, references, and the reply rules?
+2. Does every hit that was not dropped in step 2 appear in the report: as an entry, inside the quote of another rule's entry, a word in the Words to cut entry, a count, or a mention in the density sentence?
+3. Does the report follow the layout: one or two sentences on density, Chatbot leftovers, Patterns, To verify, a close of one or two sentences, with empty groups omitted?
+4. Does each entry give the quoted text, one rule name, and a short fix, in text order inside its group, with repeats counted?
+5. Does every Patterns entry come from inside a cluster, with each isolated pattern given no entry and no fix, and named in the density sentence with a few quoted words?
+6. Are all vocabulary hits in one entry named Words to cut, and does To verify hold only citations and links?
+7. With the destination unknown, is Stray Markdown entered only inside a cluster or beside another leftover, and otherwise given its one fixed sentence with no rule name, and are title-case headings entered only inside a cluster?
+8. Does the close offer an edit only when the report has entries and the user has not ruled out a rewrite?
+9. Is the draft left unrewritten?
+10. If no hit was left after step 2, is the reply only "No signs from this skill found. That says nothing about who wrote the text."?
 
 ## Final read
 
@@ -88,3 +92,7 @@ These checks apply to generic prose. A voiced line passes as written.
 3. Would the edited draft sound natural if read to a sharp colleague?
 4. Does the final output include the full edited draft, a short **What changed** section, and **Needs from you** when anything was flagged?
 5. If an unfilled placeholder or a reference that failed a check is still in the draft, does the reply say first that it is not ready to publish?
+
+## Source and licence
+
+The checks under Reading the signs, Chatbot leftovers, References and links, and Replies and change notes, and Patterns to cut checks 5, 6, 7, and 13, follow rules adapted from text by Wikipedia contributors, available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), its [Style](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Style) and [Markup](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Markup) subpages, [Signs of AI use in comments](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_use_in_comments), [Don't be quick to assume that text is AI-generated](https://en.wikipedia.org/wiki/Wikipedia:Don%27t_be_quick_to_assume_that_text_is_AI-generated), [Large language models](https://en.wikipedia.org/wiki/Wikipedia:Large_language_models), and [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup). The rest is under the MIT licence of the [repository](https://github.com/Dacomis/no-ai-writing-signs).
