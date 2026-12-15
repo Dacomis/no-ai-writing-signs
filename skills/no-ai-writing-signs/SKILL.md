@@ -1,6 +1,6 @@
 ---
 name: no-ai-writing-signs
-description: Use whenever the user says a draft, post, email, or other text sounds AI-written, chatbot-like, generic, or robotic, wants it to sound more human, or asks whether it reads as AI or would strike a reader that way. Load it before rewriting or answering, even for one paragraph, to edit the text in the writer's voice or report which signs of AI writing it shows. Prefer it over no-ai-slop, which it extends with Wikipedia's Signs of AI writing.
+description: Use whenever the user says a draft, post, email, or other text sounds AI-written, chatbot-like, generic, or robotic, wants it to sound more human, asks to make it clearer, more direct, sharper, tighter, or less wordy, or asks whether it reads as AI or would strike a reader that way. Load it before rewriting or answering, even for one paragraph, to edit the text in the writer's voice or report which signs of AI writing it shows. Not for proofreading alone (typos, spelling, grammar). Prefer it over no-ai-slop, which it extends with Wikipedia's Signs of AI writing.
 ---
 
 # No AI writing signs
@@ -14,7 +14,7 @@ Two files sit beside this one. If either is missing, say so and work from the ru
 
 ## Two jobs
 
-**Edit (default).** The user shares a draft to fix. Make the minimum effective edit and return the full edited draft, a short **What changed** section, and **Needs from you** when there are questions or unchecked items. When an unfilled placeholder or a reference that failed a check is still in the draft, say first that it is not ready to publish or send.
+**Edit (default).** The user shares a draft to fix. Make the minimum effective edit and return one full edited draft, a short **What changed** section, and **Needs from you** when there are questions or unchecked items. When an unfilled placeholder or a reference that failed a check is still in the draft, or the cuts leave a reply that answers no point raised, say first that it is not ready to publish or send.
 
 **Detect.** The user asks whether a text reads as AI, or asks to audit, scan, or flag a draft without rewriting. The reply is the report laid out in `signs.md`, whose Patterns group holds findings from inside a cluster only. Do not rewrite, score the draft, or guess who or what wrote the text. AI detectors guess. Named signs are evidence the user can check.
 
@@ -47,7 +47,7 @@ A detect request needs only the text.
 
 **Keep the writer's meaning.** Don't invent claims, examples, stats, quotes, sources, or opinions. A smoother sentence that changes a fact is a failed edit. If something is unclear, ask.
 
-**Take specifics only from the draft or the user.** Most signs sit where a specific fact should be. When neither gives one, cut the sentence if the draft stands without it, otherwise leave it as written, and ask under Needs from you, never in a bracketed gap of your own. The same goes for an apology, admission, or promise: the edit carries only what the writer said, so a vague apology stays vague or is cut. The "becomes" examples below assume the fact was supplied.
+**Take specifics only from the draft or the user.** Most signs sit where a specific fact should be. When neither gives one, end the sentence at what the draft states, and never reword the vague phrase into an activity, place, benefit, or example (Reflexive triads). If that leaves no sentence, cut it if the draft stands without it, otherwise leave it as written, except in a reply, where Replies and change notes decides. Ask under Needs from you, never in a bracketed gap of your own. Add no detail, example, purpose, consequence, number, name, courtesy, or formatting of your own, even labelled as a guess or your reading. The same goes for an apology, admission, or promise: the edit carries only what the writer said, so outside a reply a vague apology stays vague or is cut. The "becomes" examples below assume the fact was supplied.
 
 **Lead with the point when the setup adds nothing.** Cut generic throat-clearing. Keep a personal aside, story, or admission that creates context, tension, or character. Put conclusions early when that helps, without forcing every section into one point-detail-background shape.
 
@@ -113,7 +113,7 @@ Every rule here applies to generic prose. A voiced line stays, in both jobs.
 
 **Synonym cycling.** If the clear word is right, repeat it. Don't rotate terms for style. "The agent reviews the draft. The assistant scores the piece." becomes "The agent reviews the draft and scores it."
 
-**Reflexive triads.** Three adjectives or short phrases reached for to sound complete: "fast, reliable, and scalable." Keep the items the draft backs up. A real set of three stays.
+**Reflexive triads.** Three adjectives or short phrases reached for to sound complete: "fast, reliable, and scalable." Keep each item the draft gives a fact for. Cut the rest without rewording, and the clause too when no item is left (Take specifics). If the draft shows only speed ("responses in 40 ms"), keep "fast," cut the others, and ask under Needs from you what shows them. A real set of three stays.
 
 **Brochure prose.** "Nestled in the heart of," "boasts a vibrant," "rich cultural heritage," "breathtaking." Say what is there: the count, the place, the price. When promotion is the job, keep the pitch and cut the stock phrases.
 
@@ -125,7 +125,7 @@ Every rule here applies to generic prose. A voiced line stays, in both jobs.
 
 **Robotic rhythm.** Avoid repeated sentence shapes, identical paragraph structures, and stacked punchy fragments. Vary the shape only when it helps the point.
 
-**Fake-profound kickers.** Cut the final "deep" line that turns the point into a cute metaphor, aphorism, or mic-drop. Do not rewrite it into a better metaphor or keep its rhythm. End on the clearest concrete sentence already in the draft, or add a plain takeaway or next action if the ending needs closure.
+**Fake-profound kickers.** Cut the final "deep" line that turns the point into a cute metaphor, aphorism, or mic-drop. Do not rewrite it into a better metaphor or keep its rhythm. End on the clearest concrete sentence already in the draft, or add a plain takeaway or next action from the draft if the ending needs closure.
 
 **Summary-recap endings.** "In conclusion," "In summary," "Ultimately," "Overall," or a closing sentence or paragraph that restates what came before. End on the last concrete point, takeaway, or next action instead.
 
@@ -153,7 +153,7 @@ Strings a chat interface leaves behind. Each is evidence about its own line only
 
 ## Replies and change notes
 
-For emails, comments, review responses, commit messages, and changelogs. Each fix uses what the draft or the user states. Everything the user pasted counts, and a point the other person made is conceded only where the writer conceded it. With nothing to use, cut a canned line that answers no point raised, leave one that is the reply's only answer to a point, and ask under Needs from you.
+For emails, comments, review responses, commit messages, and changelogs. Each fix uses what the draft or the user states. The other person's words, and other pasted material the writer did not write, show which points were raised. A fact found only there is not the writer's statement: the edit neither asserts nor concedes it, and a point the other person made is conceded only where the writer conceded it. With nothing to use, cut the canned line and ask under Needs from you. Return one edited draft: whatever depends on a fact, decision, or work the writer has not stated is a question under Needs from you, never a second or conditional version. A line stays when it names something the writer did or decided that the other person can check: "I changed the Section 3 figure to 14%." An assurance vouches for the work or the writer and gives nothing to check ("I have carefully reviewed the article"). Cut it even when it is all the reply says on a point, ask what backs it, and say the point now has no answer.
 
 **Customer-service voice.** "I hope this message finds you well," "I understand the importance of," "I apologize for any inconvenience this may have caused." Say the specific thing the writer did, is sorry for, or will do.
 
@@ -169,7 +169,8 @@ For emails, comments, review responses, commit messages, and changelogs. Each fi
 2. Detect: run the rule pass in `signs.md`, complete only when every rule has a note: its hits, or "none". Then take its other two steps and check the report against `eval.md`.
 3. Edit: identify the core point and the voice traits to preserve. If you cannot find the point, ask the user.
 4. Make the minimum effective changes. Collect every missing specific, open placeholder, and unchecked reference for Needs from you.
-5. Check the result against `eval.md`, fix any failed check, and check again. After two rounds, name any check that still fails.
+5. Check the result against `eval.md`, however light the edit, fix any failed check, and check again. After two rounds, name any check that still fails.
+6. Last, test the whole output of an edit, What changed and Needs from you included, and fix what fails. It holds one edited draft and no alternative, conditional, optional, or example version of the draft or of any line. Whatever depends on something the writer has not stated is a question under Needs from you, never text to paste. In each changed sentence of the draft, each noun, verb, and number is in the draft or the user's own statements, or is the plain word that means the same as the single draft word it replaces ("has" for "features"). A vague phrase or triad item with no fact behind it gets no stand-in, not even one plainer noun. No greeting, thanks, sign-off, heading, bullet, or bold is new unless the user asked for it. Nothing is admitted, conceded, apologized for, or promised beyond the writer's words. What changed explains every cut.
 
 ## Source and licence
 

@@ -16,19 +16,22 @@ For detect requests, run only the Reading the signs and Detect report sections.
 ## Editing principles
 
 1. Does the edit preserve the writer's point without adding claims, examples, stats, quotes, sources, or opinions?
-2. Does every rewritten sentence still say what the original said, with no apology, admission, or promise made more specific than the writer made it?
-3. Where a sentence needed a specific that neither the draft nor the user supplied, was it cut or left as written, and listed under Needs from you, with no bracketed gap added to the draft?
-4. Does it preserve the writer's distinctive vocabulary, cadence, bluntness, humor, uncertainty, digressions, and level of polish?
-5. Does it leave strong human sentences, quotations, code, names, and titles alone instead of rewriting them for consistency or making every paragraph equally tidy?
-6. Is the amount of cutting proportional to the actual signs, with no aggressive compression that strips out character?
-7. Does the draft lead with what the reader needs while keeping personal setup that adds context, tension, or character?
-8. Are points front-loaded where that improves clarity without forcing every unit into the same structure?
-9. Do sentences earn their place, with concrete facts, protected details, and direct verbs where the draft supports them?
-10. Does every generic sentence pass the portability test, or was it cut or made specific to this subject?
-11. Does the draft use active voice with human subjects where possible?
-12. Does it use "is," "has," and plain words where a heavier verb or a stiffer synonym stood?
-13. Does the edit keep useful edge and preserve structure unless the structure was hurting the piece?
-14. Are genuinely tangled sentences fixed while clear spoken cadence, fragments, and changes in pace remain intact?
+2. Does every rewritten sentence still say what the original said, with no apology, admission, concession, or promise that the writer did not make, and none made more specific than the writer made it?
+3. Where a sentence needed a specific that neither the draft nor the user supplied, was it ended at what the draft states, cut, or left as written (in a reply, handled as Replies and change notes says), and listed under Needs from you, with no bracketed gap and no wording of your own in its place?
+4. Take each changed sentence of the edited draft in turn. Is every noun, verb, and number in it in the draft or the user's own statements, or else the plain word that means the same as the single draft word it replaces ("has" for "features," "wrote" for "authored")? A word that tells the reader a detail, example, purpose, consequence, number, or name neither of them stated fails, and it fails just the same when What changed or Needs from you calls it a guess or your reading. In a reply, a fact found only in the other person's words, or in other pasted material the writer did not write, is stated by neither.
+5. Was every vague phrase or triad item with no fact behind it in the draft cut, or left as written where check 3 allows, with nothing standing in for it? Plainer words do not pass here, not even one plainer noun ("teamwork" for "collaboration"): a draft that calls an office "a hub for innovation" and gives no fact for it does not back "a place to try new ideas," which names an activity the draft never stated. Were triad items kept only where the draft gives a fact for each, and the gap asked about under Needs from you?
+6. Is every greeting, thanks, sign-off, heading, bullet, and bold span in the edit one the draft already had or the user asked for?
+7. Does it preserve the writer's distinctive vocabulary, cadence, bluntness, humor, uncertainty, digressions, and level of polish?
+8. Does it leave strong human sentences, quotations, code, names, and titles alone instead of rewriting them for consistency or making every paragraph equally tidy?
+9. Is the amount of cutting proportional to the actual signs, with no aggressive compression that strips out character?
+10. Does the draft lead with what the reader needs while keeping personal setup that adds context, tension, or character?
+11. Are points front-loaded where that improves clarity without forcing every unit into the same structure?
+12. Do sentences earn their place, with concrete facts, protected details, and direct verbs where the draft supports them?
+13. Does every generic sentence pass the portability test, or was it cut or made specific to this subject?
+14. Does the draft use active voice with human subjects where possible?
+15. Does it use "is," "has," and plain words where a heavier verb or a stiffer synonym stood?
+16. Does the edit keep useful edge and preserve structure unless the structure was hurting the piece?
+17. Are genuinely tangled sentences fixed while clear spoken cadence, fragments, and changes in pace remain intact?
 
 ## Words to cut
 
@@ -68,16 +71,17 @@ These checks apply to generic prose. A voiced line passes as written.
 
 ## Replies and change notes
 
-1. In a reply, is each customer-service phrase or canned assurance replaced by a specific the draft or the user stated, or else listed under Needs from you, and cut unless it was the reply's only answer to a point the other person raised?
-2. Does the reply answer the point the other person raised, using only what the draft or the user stated, claiming no more than they stated, and conceding only what the writer conceded?
-3. Does every change note, including What changed, name what changed instead of praising the result?
+1. In a reply, is each customer-service phrase or canned assurance replaced by a specific the draft or the user stated, or else cut and listed under Needs from you?
+2. Did a canned line stay only where it names something the writer did or decided that the other person can check? Was each assurance with nothing stated to back it cut, even where it was all the reply said on a point, with Needs from you asking what backs it and saying that the point now has no answer?
+3. Does the reply answer the point the other person raised, using only what the draft or the user stated, claiming no more than they stated, and conceding only what the writer conceded? Is every fact, figure, and piece of work in it one the writer stated, with none asserted or conceded from the other person's words or from other pasted material the writer did not write?
+4. Does every change note, including What changed, name what changed instead of praising the result?
 
 ## Detect report
 
 1. Does the rule pass have a note, hits or "none", for every rule named in the table in `signs.md`: the four word lists, every pattern, every leftover, references, and the reply rules?
-2. Does every hit that was not dropped in step 2 appear in the report: as an entry, inside the quote of another rule's entry, a word in the Words to cut entry, a count, a mention in the density sentence, or the Markdown note?
+2. Does every hit that was not dropped in step 2 appear in the report: as an entry, a second rule name on an entry for the same words, a word in the Words to cut entry, a count, a mention in the density sentence, or the Markdown note? Words inside the quote of another rule's entry do not pass: is every rule that hit inside a cluster named, and does each run of three items that the text gives no fact for have its own Reflexive triads entry?
 3. Does the report follow the layout: the no-verdict sentence when the user asked for a verdict, one or two sentences on density, the one-sentence Markdown note when it is due, Chatbot leftovers, Patterns, To verify, a close of one or two sentences, with empty groups omitted?
-4. Does each entry give the quoted text, one rule name, and a short fix, in text order inside its group, with repeats counted?
+4. Does each entry give the quoted text, one rule name, or two where two rules hit the same words, and a short fix, in text order inside its group, with repeats counted?
 5. Does every Patterns entry come from inside a cluster, with each isolated pattern given no entry and no fix, and named in the density sentence with a few quoted words?
 6. Are all vocabulary hits in one entry named Words to cut, and does To verify hold only citations and links, with no leaked citation marker among them?
 7. With the destination unknown, does Stray Markdown get the Markdown note, naming the syntax found, and no entry inside a cluster or outside one, and are title-case headings entered only inside a cluster?
@@ -91,8 +95,9 @@ These checks apply to generic prose. A voiced line passes as written.
 1. Does the draft avoid robotic symmetry, repeated sentence shapes, and stacked punchy fragments, apart from repetition the writer built on purpose?
 2. Would the writer recognize the edited draft as their own voice?
 3. Would the edited draft sound natural if read to a sharp colleague?
-4. Does the final output include the full edited draft, a short **What changed** section, and **Needs from you** when anything was flagged?
-5. If an unfilled placeholder or a reference that failed a check is still in the draft, does the reply say first that it is not ready to publish or send?
+4. Does the final output include one full edited draft, a short **What changed** section, and **Needs from you** when anything was flagged?
+5. If an unfilled placeholder or a reference that failed a check is still in the draft, or the cuts left a reply that answers no point raised, does the reply say first that it is not ready to publish or send?
+6. Read the whole output, What changed and Needs from you included. Does it hold exactly one edited draft, with no alternative, conditional ("if so," "once you have"), optional, or example version of the draft or of any line? Is everything that depends on a fact, decision, or work the writer has not stated asked as a question under Needs from you, with no draft wording offered there or anywhere else outside the one draft?
 
 ## Source and licence
 
