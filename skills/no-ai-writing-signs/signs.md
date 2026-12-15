@@ -1,6 +1,6 @@
 # Signs reference
 
-The steps for a detect report, then lookup lists for the rules in `SKILL.md`, under the same rule names. Read each list literally: a listed word covers its inflected forms (delved, fostering) and says nothing about its synonyms. People write everything listed here, so the rules under "Reading the signs" in `SKILL.md` apply to every entry.
+The steps for a detect report, then lookup lists for the rules in `SKILL.md`, under the same rule names. Read each list literally: a listed word covers its inflected forms (delved, fostering) and says nothing about its synonyms. A listed word in its literal or technical sense is no hit, in the pattern lists as in the word lists: highlighting a row in a table, a rich text editor, text that aligns with the left margin. People write everything listed here, so the rules under "Reading the signs" in `SKILL.md` apply to every entry.
 
 Source and licence: the lists and dates from "When each sign was common" to the end of this file are adapted from text by Wikipedia contributors. They were selected, regrouped, and reworded for use outside Wikipedia from the pages below as they stood on 2026-12-14, and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The "Detect report" section is under the MIT licence of the [repository](https://github.com/Dacomis/no-ai-writing-signs).
 
@@ -33,14 +33,18 @@ A first read surfaces the loudest signs and hides the rest, so work from each ru
 
 ### 2. Sort and cluster
 
-- Sort each hit as generic or voiced by "Reading the signs" in `SKILL.md`. Drop every voiced hit, an often-empty adverb or phrase with no other within a few paragraphs, and anything on the do-not-flag list. From here on none of them is a hit, and none gets a mention.
+- Sort each hit as generic or voiced by "Reading the signs" in `SKILL.md`. A Formatting slop hit has no wording of its own, so it takes the sort of the prose it frames: a heading over voiced prose is voiced. Drop every voiced hit, an often-empty adverb or phrase with no other within a few paragraphs, and anything on the do-not-flag list. From here on none of them is a hit, and none gets a mention. "Correct formatting" on that list means layout that matches no rule here. A shape that Formatting slop names, such as a heading over a two-sentence section, is a hit to sort.
 - Find the clusters among the hits that remain: three or more different rules within a few paragraphs. A chatbot leftover counts as a rule. A hit outside every cluster is isolated.
-- Stray Markdown and title-case headings depend on where the text will appear. While that is unknown, neither counts toward a cluster, and title-case headings outside a cluster are dropped. Stray Markdown outside a cluster stays a hit.
+- Stray Markdown and title-case headings depend on where the text will appear. While that is unknown, neither counts toward a cluster. Title-case headings outside a cluster are dropped. Stray Markdown stays a hit wherever it sits, and the report gives it the Markdown note in place of an entry.
 
 ### 3. Write the report
 
 ```text
+No-verdict sentence, only when the user asked for a verdict.
+
 Density, in one or two sentences: no cluster, or a cluster and where.
+
+Markdown note, in one sentence, only while the destination is unknown and the text has Markdown syntax.
 
 Chatbot leftovers
 - "quoted text" (Rule name). Fix in a few words.
@@ -54,19 +58,20 @@ To verify
 Close, in one or two sentences: the report settles nothing about who wrote the text. If it has entries, offer to edit them.
 ```
 
-Every hit left after step 2 appears in the report: as an entry, inside the quote of another rule's entry, as a word in the Words to cut entry, in a count, or in the density sentence.
+Every hit left after step 2 appears in the report: as an entry, inside the quote of another rule's entry, as a word in the Words to cut entry, in a count, in the density sentence, or in the Markdown note.
 
+- Some questions ask for a verdict: whether AI wrote the text, whether it reads or sounds like AI, whether a reader, a teacher, or a detector would think a chatbot wrote it, how likely that is. The report gives none: it never says yes, no, "probably," or "many readers would suspect it," about the writer or about what readers will conclude. For such a question the report opens with the no-verdict sentence: "The text alone cannot settle who wrote it, or what a reader will conclude." The density sentence and the entries are the answer. The density sentence keeps to clusters, rule counts, and places ("Six rules fire in the first two paragraphs, which form one cluster"), with no comment on how much the text resembles AI writing. The no-signs reply at the end of this list stays as it is for these questions too.
 - Omit an empty group. Inside a group, keep text order.
 - An entry quotes the shortest span that shows its rule, so one sentence can supply several entries. When a rule fires more than twice, quote the first two and give the count.
 - Patterns holds hits from inside a cluster. Put all vocabulary hits there in one entry named Words to cut, each word once.
 - An isolated pattern gets no entry and no fix. The density sentence names its rule with a few quoted words: `No cluster. Two isolated patterns: Colon reveals ("The best part: it learns") and Weasel attribution ("experts agree").`
-- When two rules hit the same words, give the quote to the rule that says more about it. A rule about where a line sits (Fake-profound kickers, Summary-recap endings, Throat-clearing openers) comes before a rule about its wording. A pattern comes before Words to cut, and inside a cluster the word still goes in the Words to cut entry. "Stands as" and "serves as" go under Importance puffery when the sentence claims significance, and under Fake-strong verbs otherwise. A heading can hit three rules for three reasons, its `##` (Stray Markdown), its wording (Stock outline), and its capitals (Formatting slop), and each reason gets its own entry.
-- List Chatbot leftovers and To verify items wherever they appear, inside a cluster or outside one. To verify holds citations and links only. The report does not fact-check claims.
-- While the destination is unknown, Stray Markdown gets one entry, with the fix "convert if the destination does not render Markdown," only inside a cluster or beside another leftover. Anywhere else it gets no entry, no quote, and no rule name. After "No cluster." the density sentence says of it only this: "The Markdown syntax counts only where the destination does not render it." Title-case headings inside a cluster get one Formatting slop entry, with the fix "sentence case if the publication uses it."
+- When two rules hit the same words, give the quote to the rule that says more about it. A rule about where a line sits (Fake-profound kickers, Summary-recap endings, Throat-clearing openers) comes before a rule about its wording. A pattern comes before Words to cut, and inside a cluster the word still goes in the Words to cut entry. "Stands as" and "serves as" go under Importance puffery when the sentence claims significance, and under Fake-strong verbs otherwise. A heading can hit three rules for three reasons: its `##` (Stray Markdown), its wording (Stock outline), and its capitals (Formatting slop). Each reason is reported separately. So are two reasons under one rule: Formatting slop for title case and Formatting slop for a heading over two sentences are two entries.
+- List Chatbot leftovers and To verify items wherever they appear, inside a cluster or outside one. To verify holds citations and links only. A leaked citation marker is a leftover and no citation, so it goes under Chatbot leftovers and nowhere else. The report does not fact-check claims.
+- While the destination is unknown, Stray Markdown gets no entry and no rule name, inside a cluster or outside one. The Markdown note stands in for the entry, in its own paragraph after the density sentence, with the kinds of syntax found in the brackets: "The text uses Markdown syntax (## headings, **bold**), which counts, and needs converting, only where the destination does not render it." A text whose only hit is Stray Markdown gets "No cluster.", the note, and the close. Once the user has named a destination that does not render Markdown, Stray Markdown gets a Chatbot leftovers entry like any other leftover, and no note.
+- Title-case headings inside a cluster get one Formatting slop entry, with the fix "sentence case if the publication uses it."
 - The close leaves out the offer when the user has ruled out a rewrite.
-- With no entries, the report is the density sentence and the close.
+- With no entries, the report has no groups. It is the density sentence and the close, with the no-verdict sentence and the Markdown note when they are due.
 - With no hits left after step 2, reply only: "No signs from this skill found. That says nothing about who wrote the text."
-- If the user asks outright whether AI wrote the text, say first that the text alone cannot settle that, then give the report.
 
 ## When each sign was common
 
@@ -132,7 +137,7 @@ Literal senses stay: an underscore character or a film's underscore, a landscape
 
 **Summary-recap endings.** In summary; In conclusion; Overall; a section headed "Conclusion."
 
-**Formatting slop.** Bold on every instance of a chosen term, or on each award, employer, and job title in a bio. Bold-label bullets whose marker is a hyphen, a number, or an emoji. Pasted as plain text, they leave run-ons such as "on the Talk page.Disruptive Tagging: Despite." Lead-ins such as "Key highlights:" come before them. Headings: one that repeats the title, one that holds only subheadings, several top-level headings in one document, a skipped level. Tables: a two-column "Metric / Figure" table, or a "Feature / A / B" table, for content a sentence carries. A rule between every section. In a reply: a "Subject:" line, titled sections, or a complaint laid out as a bolded report. Quotes: make mixed curly and straight quotes match the destination. Curly quotes alone come from word processors and phones.
+**Formatting slop.** Bold on every instance of a chosen term, or on each award, employer, and job title in a bio. Bold-label bullets whose marker is a hyphen, a number, or an emoji. Pasted as plain text, they leave run-ons such as "on the Talk page.Disruptive Tagging: Despite." Lead-ins such as "Key highlights:" come before them. Headings: one that repeats the title, one that holds only subheadings, several top-level headings in one document, a skipped level. Tables: a two-column "Metric / Figure" table, or a "Feature / A / B" table, for content a sentence carries. A rule between every section. In a reply: a "Subject:" line, titled sections, or a complaint laid out as a bolded report. Quotes: an edit makes mixed curly and straight quotes match the destination, and a detect report leaves them out. Curly quotes alone come from word processors and phones.
 
 **Em dashes.** Wikipedia dates the overuse from 2022 to September 2026, often with a space on each side of the dash. Tools released since then increasingly avoid them.
 

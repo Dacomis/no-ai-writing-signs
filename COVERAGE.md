@@ -2,7 +2,7 @@
 
 This table maps every sign in `research/wikipedia-signs.md` to the place where the skill handles it. The chart was taken from Wikipedia on 2026-12-14. Sign names are Wikipedia's headings, except rows 43 to 50, which are bullets on the page and carry the chart's names.
 
-Source and licence: the "Wikipedia sign" and "Caveat" columns, and the words the last column quotes from the pages, are adapted from text by Wikipedia contributors. They are available under [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0). The rest of this file is under the MIT [LICENSE](LICENSE). The pages:
+Source and licence: the "Wikipedia sign" and "Caveat" columns, and the words the last column quotes from the pages, are adapted from text by Wikipedia contributors. They are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The rest of this file is under the MIT licence of the [repository](https://github.com/Dacomis/no-ai-writing-signs). The pages:
 
 - [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
 - [Wikipedia:Signs of AI writing/Style](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Style)
@@ -56,7 +56,7 @@ The sign tables have 142 rows: 73 new rule, 31 merged, 19 operating rule, 19 dro
 | 21 | Inline-header vertical lists | merged | Formatting slop (bullets that open with a bold label and a colon). |
 | 22 | Incorrect heading levels | merged | Formatting slop, signs.md: a heading that repeats the title, several top-level headings, a skipped level. |
 | 23 | Emoji at the start of headings or list entries | merged | Formatting slop. |
-| 24 | Curly quotation marks and apostrophes | operating rule | Reading the signs lists curly quotes under "Do not flag." signs.md says to make mixed curly and straight quotes match the destination. |
+| 24 | Curly quotation marks and apostrophes | operating rule | Reading the signs lists curly quotes under "Do not flag." signs.md has an edit make mixed curly and straight quotes match the destination, and keeps them out of a detect report. |
 
 ## Communication intended for the user
 
@@ -75,7 +75,7 @@ The sign tables have 142 rows: 73 new rule, 31 merged, 19 operating rule, 19 dro
 
 | # | Wikipedia sign | Outcome | Where handled, or why dropped |
 |---|---|---|---|
-| 33 | Use of Markdown | new rule | Stray Markdown, generalised to Markdown syntax in any destination that does not render it. When the destination is unknown, signs.md has a detect report list it only inside a cluster or beside another leftover. |
+| 33 | Use of Markdown | new rule | Stray Markdown, generalised to Markdown syntax in any destination that does not render it. When the destination is unknown, signs.md has a detect report name the syntax in one sentence and give it no entry. |
 | 34 | Exposed internal data structure or citation markup | new rule | Leaked citation markers. |
 | 35 | Nonexistent categories and templates | dropped | Depends on Wikipedia's category and template system. Wikipedia gives no plain-prose counterpart. |
 
@@ -241,7 +241,7 @@ Wikipedia's notes on using the catalogue, from the chart's "Caveats and how to u
 | # | Caveat | Outcome | Where handled, or why dropped |
 |---|---|---|---|
 | C1 | Text with these signs is not always AI-generated, and people write the same patterns | operating rule | Reading the signs: the opening lines, the rule that a sign is evidence to weigh, and the rule that a voiced line is no finding. |
-| C2 | Strength comes from density and co-occurrence | operating rule | Reading the signs defines a cluster as three or more different rules firing within a few paragraphs. A detect report opens with density and lists patterns only from inside a cluster. |
+| C2 | Strength comes from density and co-occurrence | operating rule | Reading the signs defines a cluster as three or more different rules firing within a few paragraphs. A detect report states density before any entry and lists patterns only from inside a cluster. |
 | C3 | The signs point at the problem, and removing them alone only hides it | operating rule | Reading the signs: fix the substance first. Principle Take specifics only from the draft or the user. |
 | C4 | Do not rely on AI-detection tools | operating rule | Two jobs: no score, and "AI detectors guess." |
 | C5 | Do not over-trust your own judgment | operating rule | Reading the signs: never state or imply who or what wrote a text. |
@@ -249,7 +249,7 @@ Wikipedia's notes on using the catalogue, from the chart's "Caveats and how to u
 | C7 | Signs shift between model generations | operating rule | Two instructions carry it. Reading the signs says signs go out of date and tells the agent to judge a sign by what it does to the sentence. SKILL.md sends the agent to the years in signs.md, "When each sign was common," when the user asks when a sign was common. No rule changes by era. |
 | C8 | Ask the writer before accusing | operating rule | Reading the signs. Needs from you. |
 | C9 | Read word lists literally and keep literal senses | operating rule | Words to cut: the literal and technical carve-out, and "never trade one listed word for another." |
-| C10 | The only unambiguous signs are leaked tokens | operating rule | Chatbot leftovers form their own group in a detect report, the first after the density sentence, and are listed inside a cluster or outside one. |
+| C10 | The only unambiguous signs are leaked tokens | operating rule | Chatbot leftovers form their own group in a detect report, the first of the three groups, and are listed inside a cluster or outside one. Stray Markdown with the destination unknown is the exception (row 33). |
 | C11 | Use a sign in its stated direction only | dropped | Wikipedia's example concerns account behaviour (row 61). |
 | C12 | The catalogue fits informational writing and leaves out fiction | dropped | The README states it under "Limits." No rule tells the agent to treat fiction differently. |
 | C13 | The catalogue is descriptive: it records observations and is no guide to how to write | dropped | The skill does the opposite on purpose and turns the observations into editing rules. Fixing the substance first, under Reading the signs, is its answer to the risk the caveat names. |

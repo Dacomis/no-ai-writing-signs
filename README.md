@@ -24,7 +24,7 @@ Seven upstream rules are softer here:
 - A colon after a full clause counts as ordinary punctuation. Upstream keeps colons for lists, labels, and quotes.
 - "Never let inanimate things do human verbs" is now "When a person acted, name the person."
 - A piece of 100 words or more keeps up to two em dashes. Upstream allows one or two only where they clearly beat other punctuation. Shorter copy still gets none.
-- A detect report lists patterns only where they cluster, quotes the first two hits for a rule and counts the rest, and skips a lone often-empty adverb or phrase. It names a pattern outside a cluster in its opening sentence and gives it no entry. Upstream names every pattern.
+- A detect report lists patterns only where they cluster, quotes the first two hits for a rule and counts the rest, and skips a lone often-empty adverb or phrase. It names a pattern outside a cluster in its sentence on density and gives it no entry. Upstream names every pattern.
 
 The skill adds the signs Wikipedia documents and upstream lacks:
 
@@ -39,15 +39,17 @@ It also carries Wikipedia's cautions as rules the agent must follow:
 
 - A sign is evidence to weigh. One or two can be coincidence. A cluster carries weight, and the skill defines one as three or more different rules firing within a few paragraphs. A detect report lists patterns only from inside a cluster.
 - People write every one of these patterns. A joke, a spoken aside, or repetition built to make a point is the writer's voice, and the skill neither edits nor reports it.
-- The skill names the signs present. It never states or implies who or what wrote a text.
+- The skill names the signs present and says how dense they are. It never states or implies who or what wrote a text, or what a reader would conclude about that, however the question is put.
 - Correct grammar, formal style, a lone transition word, curly quotes, and one or two em dashes in a piece of 100 words or more are on a list of things the skill does not flag.
 - Signs go out of date. Wikipedia now files em-dash overuse and blatant puffery under historical signs and names newer ones. `signs.md` has the years. No rule changes by era.
 
 Two of Wikipedia's notes are set aside. The page says that text written before 30 November 2022 can be treated as not AI-generated. The skill draws no conclusion from a date, because that would be a verdict on who wrote the text. The page also calls itself descriptive, a record of observations, and the skill uses those observations as editing rules.
 
-Two upstream gaps are closed. Detect has a fixed report layout and a case for finding nothing. `SKILL.md` states that it depends on `eval.md` and says what to do if that file is missing.
+Two upstream gaps are closed. Detect has a fixed report layout and a case for finding nothing. `SKILL.md` states that it depends on `eval.md` and `signs.md` and says what to do if either file is missing.
 
 ## The two jobs
+
+The skill's description tells Claude to load it when you say a text sounds AI-written, chatbot-like, generic, or robotic, or ask whether it reads as AI. Claude makes that choice and can still skip the skill. A request to tighten or clean up a text, with no mention of AI-sounding writing, is ordinary editing, and the description does not claim it. To be sure the skill runs, call it by name as shown below.
 
 Edit is the default. Give the skill a draft:
 
@@ -55,7 +57,7 @@ Edit is the default. Give the skill a draft:
 /no-ai-writing-signs (your draft)
 ```
 
-It returns the edited draft, a What changed section, and a Needs from you section when it has questions or references it could not check. If a placeholder or a failed reference is still in the draft, the reply says first that the draft is not ready to publish.
+It returns the edited draft, a What changed section, and a Needs from you section when it has questions or references it could not check. If a placeholder or a failed reference is still in the draft, the reply says first that the draft is not ready to publish or send.
 
 For detect, ask whether a text shows the signs:
 
@@ -63,7 +65,7 @@ For detect, ask whether a text shows the signs:
 /no-ai-writing-signs check this for AI-writing signs: (the text)
 ```
 
-It returns a report and does not rewrite anything. Before writing the report, the agent takes every rule in turn and notes what it finds. When no pattern clusters and the text has no chatbot leftovers, the report has no entries and runs to two to four sentences. A To verify list follows if the text has citations or links.
+It returns a report and does not rewrite anything. Asked whether AI wrote a text, or whether a reader would think so, it gives no yes or no. It says which signs are present and how dense they are. Before writing the report, the agent takes every rule in turn and notes what it finds. When no pattern clusters and the text has no chatbot leftovers, the report has no entries and runs to two to six sentences. A To verify list follows if the text has citations or links.
 
 ## Example
 
@@ -157,7 +159,11 @@ ln -sfn "$PWD/skills/no-ai-writing-signs" ~/.claude/skills/no-ai-writing-signs
 
 Use one of the two. Either can be run again to update or repair the install. To change from a copy to the symlink, or back, delete `~/.claude/skills/no-ai-writing-signs` first. Keep the three files together.
 
-The skill covers what no-ai-slop covers, so one of the two is enough. Its description asks Claude to prefer it when both are installed. That preference has not been tested.
+The skill covers what no-ai-slop covers, so one of the two is enough. Its description asks Claude to prefer it when both are installed.
+
+That preference was tested once, on 2026-12-15, in seven headless Claude Code sessions with both skills installed, one run per prompt. Six prompts named no skill. Three of them loaded this skill: a request to make a LinkedIn post sound less like AI wrote it, and two questions about whether a text read as AI-written. The other three loaded no skill: "This paragraph for our team newsletter is too AI-sounding. Fix it up for me", a request to tighten a reply to a customer, and a request to clean up a commit message. None of the six loaded no-ai-slop. The seventh prompt asked for no-ai-slop by name and got it. Seven runs are a small sample and give no rate.
+
+The description has since been reworded to catch requests like the newsletter one, so these counts describe the earlier wording.
 
 ## What's inside
 
@@ -169,8 +175,8 @@ The skill covers what no-ai-slop covers, so one of the two is enough. Its descri
 
 ## Limits
 
-- The skill cannot tell who wrote a text, and its reports say so.
-- A detect report is quiet on purpose. It gives entries only to patterns that cluster. A pattern outside a cluster is named in one sentence with no fix, and a voiced line is not mentioned. A chatbot leftover is listed wherever it appears.
+- The skill cannot tell who wrote a text, and its reports say so. It does not predict what a reader or an AI detector will conclude either.
+- A detect report is quiet on purpose. It gives entries only to patterns that cluster. A pattern outside a cluster is named in one sentence with no fix, and a voiced line is not mentioned. A chatbot leftover is listed wherever it appears. The exception is Markdown syntax in a text whose destination the skill does not know, which gets one sentence and no entry.
 - A detect run takes every rule in turn before it reports, and it can still miss a sign.
 - The agent judges which lines are generic and which are voiced, and two runs can judge differently.
 - The word and phrase lists are English only.

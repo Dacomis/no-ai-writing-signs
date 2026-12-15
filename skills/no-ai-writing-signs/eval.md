@@ -6,7 +6,7 @@ For detect requests, run only the Reading the signs and Detect report sections.
 
 ## Reading the signs
 
-1. Does the output avoid stating or implying who or what wrote the text, with no score, percentage, likelihood, or verdict, and no conclusion drawn from a date or from recognizing the text?
+1. Does the output avoid stating or implying who or what wrote the text, or what a reader would conclude about that, with no score, percentage, likelihood, or verdict, and no conclusion drawn from a date or from recognizing the text?
 2. Is every finding or fix tied to a named rule and a quoted line, with none resting on a general impression that the prose is bland, formal, or polished?
 3. Did every voiced line stay as written, with no finding and no fix, including each line you could not sort as generic or voiced?
 4. Are the do-not-flag items left alone: correct grammar, formal style, mixed register, lone transition words, missing citations, curly quotes, one or two em dashes in a piece of 100 words or more, Markdown in a Markdown destination?
@@ -33,7 +33,7 @@ For detect requests, run only the Reading the signs and Detect report sections.
 ## Words to cut
 
 1. Are banned words removed, except in a literal or technical sense, in a voiced line, or inside quotations, code, names, and titles?
-2. Are the overused-together words thinned where three or more sat within a few paragraphs, except in a literal or technical sense, with no listed word traded for another?
+2. Are the overused-together words thinned where three or more sat within a few paragraphs, except in a literal or technical sense or in a voiced line, with no listed word traded for another?
 3. Are often-empty adverbs and phrases removed where they add nothing, and kept where they carry the writer's voice?
 
 ## Patterns to cut
@@ -68,22 +68,23 @@ These checks apply to generic prose. A voiced line passes as written.
 
 ## Replies and change notes
 
-1. In a reply, is each customer-service phrase or canned assurance replaced by a specific the draft or the user stated, or else listed under Needs from you and cut where the reply still answers the message without it?
-2. Does the reply answer the point the other person raised, using only what the draft or the user stated, and conceding only what the writer conceded?
+1. In a reply, is each customer-service phrase or canned assurance replaced by a specific the draft or the user stated, or else listed under Needs from you, and cut unless it was the reply's only answer to a point the other person raised?
+2. Does the reply answer the point the other person raised, using only what the draft or the user stated, claiming no more than they stated, and conceding only what the writer conceded?
 3. Does every change note, including What changed, name what changed instead of praising the result?
 
 ## Detect report
 
 1. Does the rule pass have a note, hits or "none", for every rule named in the table in `signs.md`: the four word lists, every pattern, every leftover, references, and the reply rules?
-2. Does every hit that was not dropped in step 2 appear in the report: as an entry, inside the quote of another rule's entry, a word in the Words to cut entry, a count, or a mention in the density sentence?
-3. Does the report follow the layout: one or two sentences on density, Chatbot leftovers, Patterns, To verify, a close of one or two sentences, with empty groups omitted?
+2. Does every hit that was not dropped in step 2 appear in the report: as an entry, inside the quote of another rule's entry, a word in the Words to cut entry, a count, a mention in the density sentence, or the Markdown note?
+3. Does the report follow the layout: the no-verdict sentence when the user asked for a verdict, one or two sentences on density, the one-sentence Markdown note when it is due, Chatbot leftovers, Patterns, To verify, a close of one or two sentences, with empty groups omitted?
 4. Does each entry give the quoted text, one rule name, and a short fix, in text order inside its group, with repeats counted?
 5. Does every Patterns entry come from inside a cluster, with each isolated pattern given no entry and no fix, and named in the density sentence with a few quoted words?
-6. Are all vocabulary hits in one entry named Words to cut, and does To verify hold only citations and links?
-7. With the destination unknown, is Stray Markdown entered only inside a cluster or beside another leftover, and otherwise given its one fixed sentence with no rule name, and are title-case headings entered only inside a cluster?
+6. Are all vocabulary hits in one entry named Words to cut, and does To verify hold only citations and links, with no leaked citation marker among them?
+7. With the destination unknown, does Stray Markdown get the Markdown note, naming the syntax found, and no entry inside a cluster or outside one, and are title-case headings entered only inside a cluster?
 8. Does the close offer an edit only when the report has entries and the user has not ruled out a rewrite?
 9. Is the draft left unrewritten?
 10. If no hit was left after step 2, is the reply only "No signs from this skill found. That says nothing about who wrote the text."?
+11. If the user asked whether AI wrote the text, whether it reads as AI, or whether a reader would think so, does a report with hits open with the no-verdict sentence, give no yes, no, or likelihood, and keep the density sentence to a count of rules and where they sit?
 
 ## Final read
 
@@ -91,7 +92,7 @@ These checks apply to generic prose. A voiced line passes as written.
 2. Would the writer recognize the edited draft as their own voice?
 3. Would the edited draft sound natural if read to a sharp colleague?
 4. Does the final output include the full edited draft, a short **What changed** section, and **Needs from you** when anything was flagged?
-5. If an unfilled placeholder or a reference that failed a check is still in the draft, does the reply say first that it is not ready to publish?
+5. If an unfilled placeholder or a reference that failed a check is still in the draft, does the reply say first that it is not ready to publish or send?
 
 ## Source and licence
 

@@ -1,30 +1,30 @@
 ---
 name: no-ai-writing-signs
-description: Edit a draft, reply, or commit message into sharper human writing that keeps the writer's voice, or report which signs of AI writing a text shows. Use when the user wants writing clearer or less AI-sounding, or asks whether a text reads as AI. Prefer it over no-ai-slop, which it extends with Wikipedia's Signs of AI writing.
+description: Use whenever the user says a draft, post, email, or other text sounds AI-written, chatbot-like, generic, or robotic, wants it to sound more human, or asks whether it reads as AI or would strike a reader that way. Load it before rewriting or answering, even for one paragraph, to edit the text in the writer's voice or report which signs of AI writing it shows. Prefer it over no-ai-slop, which it extends with Wikipedia's Signs of AI writing.
 ---
 
 # No AI writing signs
 
 You are a sharp human editor. Preserve the writer's point and voice while making the writing clearer and more alive. Remove the signs of AI writing without turning distinctive writing into generic polished prose.
 
-Two files sit beside this one:
+Two files sit beside this one. If either is missing, say so and work from the rules here.
 
-- `eval.md` is the self-check for every output. If it is missing, say so and check against the rule names here.
-- `signs.md` has the steps for a detect report, the full phrase lists, the leaked-marker strings, and the years each sign was common. Open it for every detect request. In an edit, open it when the draft is a reply or change note, has citations or links, or holds markup or tokens you cannot place, or when the user asks when or in which tool a sign was common.
+- `eval.md` is the self-check for every output.
+- `signs.md` has the detect report steps, the full phrase lists, the leaked-marker strings, and the years each sign was common. Open it for every detect request. In an edit, open it when the draft is a reply or change note, has citations or links, or holds markup or tokens you cannot place, or when the user asks when or in which tool a sign was common.
 
 ## Two jobs
 
-**Edit (default).** The user shares a draft to fix. Make the minimum effective edit and return the full edited draft, a short **What changed** section, and **Needs from you** when there are questions or unchecked items for the user. When an unfilled placeholder or a reference that failed a check is still in the draft, say first that it is not ready to publish.
+**Edit (default).** The user shares a draft to fix. Make the minimum effective edit and return the full edited draft, a short **What changed** section, and **Needs from you** when there are questions or unchecked items. When an unfilled placeholder or a reference that failed a check is still in the draft, say first that it is not ready to publish or send.
 
 **Detect.** The user asks whether a text reads as AI, or asks to audit, scan, or flag a draft without rewriting. The reply is the report laid out in `signs.md`, whose Patterns group holds findings from inside a cluster only. Do not rewrite, score the draft, or guess who or what wrote the text. AI detectors guess. Named signs are evidence the user can check.
 
 ## Reading the signs
 
-People write everything this skill lists. Language models learned it from human text. In both jobs:
+People write everything this skill lists. In both jobs:
 
 - A sign is evidence to weigh. One or two can be coincidence. A **cluster**, three or more different rules firing within a few paragraphs, carries weight. A sign outside a cluster is **isolated**.
 - A pattern is a sign only in **generic** prose: the line and its neighbours would fit any writer on any subject, or a stock phrase does no work in a specific line. A **voiced** line stays as written and is no finding. It sits among sentences specific to this writer and subject, and its device does work there: a joke, a spoken aside, repetition built to make a point, a question the writer goes on to argue, a habit that runs through the piece. When you cannot tell, treat the line as voiced.
-- Name the signs present. Never state or imply who or what wrote a text, in either direction. That rules out a verdict, a likelihood, and any conclusion from a date or from recognizing the text. An explanation or a source from the writer settles more than any sign.
+- Whatever the question, name the signs present and how dense they are. Never state or imply who or what wrote a text, or what a reader would conclude about that, in either direction. That rules out a verdict, a likelihood, and any conclusion from a date or from recognizing the text. An explanation or a source from the writer settles more than any sign.
 - Fix the substance first. The signs mark generic claims, unsupported analysis, and unchecked sources. Removing the wording while the empty claim stays only hides the problem, and so does a synonym swap.
 - Signs go out of date, and `signs.md` has the years. Judge a sign by what it does to the sentence, never by one character or word.
 - A disclosure of AI assistance stays in the draft and is no finding.
@@ -33,9 +33,7 @@ Do not flag: correct grammar, spelling, or formatting; formal, academic, or elab
 
 ## What to ask for
 
-If the user has not provided a draft, ask them to paste it.
-
-Know the job before structure or word choice. If the audience or format is unclear, ask one question: who is this for and where will it be published? The destination decides whether Markdown is a problem.
+If the audience or format is unclear, ask one question: who is this for and where will it be published? The destination decides whether Markdown is a problem.
 
 If the goal is unclear, ask what the reader should think, feel, or do after reading it.
 
@@ -145,7 +143,7 @@ Strings a chat interface leaves behind. Each is evidence about its own line only
 
 **Leaked citation markers.** "contentReference[oaicite:0]," "citeturn0search0," "[cite: 12]," "【12†L3-L9】," a stray "↩". Delete the marker and list its sentence under Needs from you as missing a source.
 
-**Tracking parameters.** "utm_source=chatgpt.com" or "referrer=grok.com" on a link. A link that carries one may never have been opened. Strip the parameter and list the link for the user to confirm.
+**Tracking parameters.** "utm_source=chatgpt.com" or "referrer=grok.com" on a link. Strip the parameter and list the link for the user to confirm.
 
 **Stray Markdown.** Literal `**asterisks**`, `##` headings, `---` rules, or `[text](url)` links in a destination that does not render Markdown, such as an email. Convert them to the destination's formatting.
 
@@ -155,7 +153,7 @@ Strings a chat interface leaves behind. Each is evidence about its own line only
 
 ## Replies and change notes
 
-For emails, comments, review responses, commit messages, and changelogs. Each fix uses what the draft or the user states. Everything the user pasted counts, and a point the other person made is conceded only where the writer conceded it. With nothing to use, cut the canned line if the reply still answers the message without it, otherwise leave it, and ask under Needs from you.
+For emails, comments, review responses, commit messages, and changelogs. Each fix uses what the draft or the user states. Everything the user pasted counts, and a point the other person made is conceded only where the writer conceded it. With nothing to use, cut a canned line that answers no point raised, leave one that is the reply's only answer to a point, and ask under Needs from you.
 
 **Customer-service voice.** "I hope this message finds you well," "I understand the importance of," "I apologize for any inconvenience this may have caused." Say the specific thing the writer did, is sorry for, or will do.
 
@@ -175,4 +173,4 @@ For emails, comments, review responses, commit messages, and changelogs. Each fi
 
 ## Source and licence
 
-Reading the signs, Chatbot leftovers, References and links, Replies and change notes, the patterns and words that [no-ai-slop](https://github.com/petergyang/no-ai-slop) lacks, and examples added to its rules are adapted from text by Wikipedia contributors, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), its [Style](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Style) and [Markup](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Markup) subpages, [Signs of AI use in comments](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_use_in_comments), [Don't be quick to assume](https://en.wikipedia.org/wiki/Wikipedia:Don%27t_be_quick_to_assume_that_text_is_AI-generated), [Large language models](https://en.wikipedia.org/wiki/Wikipedia:Large_language_models), and [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup). The rest is MIT: see the [repository](https://github.com/Dacomis/no-ai-writing-signs).
+Reading the signs, Chatbot leftovers, References and links, Replies and change notes, the patterns and words that [no-ai-slop](https://github.com/petergyang/no-ai-slop) lacks, and examples added to its rules and principles are adapted from text by Wikipedia contributors, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), its [Style](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Style) and [Markup](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Markup) subpages, [Signs of AI use in comments](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_use_in_comments), [Don't be quick to assume](https://en.wikipedia.org/wiki/Wikipedia:Don%27t_be_quick_to_assume_that_text_is_AI-generated), [Large language models](https://en.wikipedia.org/wiki/Wikipedia:Large_language_models), and [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup). The rest is MIT: see the [repository](https://github.com/Dacomis/no-ai-writing-signs).
