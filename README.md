@@ -14,7 +14,9 @@ An edit also deletes leaked citation markers and tracking parameters, which are 
 
 The base is upstream's: the two jobs, the rules for preserving the writer's voice, the ban on invented facts, the patterns, and the word lists. Every upstream banned word, adverb, phrase, and pattern name is kept. Upstream calls the jobs modes and the adverbs and phrases filler. The skill calls the last two often-empty.
 
-Some upstream text was shortened to make room. Six principles are folded into neighbouring rules: Front-load only when it improves clarity; Untangle sentences without flattening the cadence; Always show, don't tell; Protect the specific fact; Preserve useful edge and character; Know the job. The folded versions are shorter, and some of upstream's examples and explanatory sentences are gone.
+Some upstream text was shortened to make room. Five principles are folded into neighbouring rules: Front-load only when it improves clarity; Untangle sentences without flattening the cadence; Always show, don't tell; Protect the specific fact; Preserve useful edge and character. The folded versions are shorter, and some of upstream's examples and explanatory sentences are gone.
+
+Two upstream lines are dropped. One is the principle Know the job, which says to know what a piece is trying to do and who it is for before structure or word choice. The skill keeps upstream's two questions about audience and goal, asked when either is unclear, and no longer says to settle them first. The other is the instruction to ask for a draft when the user has not provided one.
 
 Seven upstream rules are softer here:
 
@@ -49,7 +51,7 @@ Two upstream gaps are closed. Detect has a fixed report layout and a case for fi
 
 ## The two jobs
 
-The skill's description tells Claude to load it when you say a text sounds AI-written, chatbot-like, generic, or robotic, or ask whether it reads as AI. Claude makes that choice and can still skip the skill. A request to tighten or clean up a text, with no mention of AI-sounding writing, is ordinary editing, and the description does not claim it. To be sure the skill runs, call it by name as shown below.
+The skill's description tells Claude to load it when you say a text sounds AI-written, chatbot-like, generic, or robotic, want it to sound more human, or ask whether it reads as AI or would strike a reader that way. Claude makes that choice and can still skip the skill. A request to make a text clearer, or to tighten or clean it up, with no mention of AI-sounding writing, is ordinary editing, and the description does not claim it. The description does not name replies or commit messages either. The skill has rules for both and applies them once it is loaded. To be sure the skill runs, call it by name as shown below.
 
 Edit is the default. Give the skill a draft:
 
@@ -161,9 +163,9 @@ Use one of the two. Either can be run again to update or repair the install. To 
 
 The skill covers what no-ai-slop covers, so one of the two is enough. Its description asks Claude to prefer it when both are installed.
 
-That preference was tested once, on 2026-12-15, in seven headless Claude Code sessions with both skills installed, one run per prompt. Six prompts named no skill. Three of them loaded this skill: a request to make a LinkedIn post sound less like AI wrote it, and two questions about whether a text read as AI-written. The other three loaded no skill: "This paragraph for our team newsletter is too AI-sounding. Fix it up for me", a request to tighten a reply to a customer, and a request to clean up a commit message. None of the six loaded no-ai-slop. The seventh prompt asked for no-ai-slop by name and got it. Seven runs are a small sample and give no rate.
+That preference was tested again on 2026-12-15, with the current description, in nine headless Claude Code sessions with both skills installed, one run per prompt. Six prompts named no skill and either complained that a text sounded AI-written, robotic, or generic, or asked whether it read as AI-written. All six loaded this skill. Two prompts asked for plain editing and named no skill: "Tighten this reply:" and "Fix the typos in this paragraph:". Neither loaded a skill. To run this skill on a request like those, call it by name. The ninth prompt asked for no-ai-slop by name and got it, so the older skill still loads when named. No other session loaded no-ai-slop. An earlier test of the previous description, in seven sessions, loaded this skill for three of the six prompts that named no skill. One run per prompt is a small sample and gives no rate.
 
-The description has since been reworded to catch requests like the newsletter one, so these counts describe the earlier wording.
+no-ai-slop's description also claims requests to make a draft clearer, more direct, or more opinionated. This skill's description does not, and the nine sessions did not include such a request.
 
 ## What's inside
 
