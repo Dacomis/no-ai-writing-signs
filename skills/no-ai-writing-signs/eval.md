@@ -1,6 +1,6 @@
 # No AI writing signs eval
 
-Use this after an edit, or before returning a detect report. Answer each check with pass, fail, or not applicable. If any check fails, fix the output before returning it. Each section is named for the section of `SKILL.md` that holds its rules, so a failed check points to its rule. The Detect report checks point to Two jobs in `SKILL.md` and to the three steps under "Detect report" in `signs.md`.
+Open this before planning or drafting. After an edit, or before returning a detect report, answer each check with pass, fail, or not applicable. If any check fails, fix the output before returning it. Each section is named for the section of `SKILL.md` that holds its rules, so a failed check points to its rule. The Detect report checks point to Two jobs in `SKILL.md` and to the three steps under "Detect report" in `signs.md`.
 
 For detect requests, run only the Reading the signs and Detect report sections.
 
@@ -71,8 +71,12 @@ These checks apply to generic prose. A voiced line passes as written.
 
 ## Replies and change notes
 
-1. Does a reply pass the reply tests in the last step of Workflow in `SKILL.md`: each sentence one kind (Refer, State, or Report), the vouch test, and one question for each point left open?
-2. Does every change note, including What changed, name what changed instead of praising the result?
+1. Is each sentence of an edited reply one kind: Refer (their facts, each after a verb of saying), State (the draft's or user's own, hedge kept), or Report (one finding in the notes' terms, after its point's Refer sentence, with no joining word, a note that a point is unchecked included)? Was a sentence that fits none or mixes two split, or cut and asked about?
+2. Is the reply free of any sentence that agrees with the other person or says who is right, any bottom line across the findings (whether a bill, date, or decision stands, what is owed or refused), and any apology, promise, or request to the other person that the draft did not make, however plainly the notes point one way? Does it say what the writer does not know only where the notes say it? Is each of the others a question under Needs from you instead? Saying in the output that you added one does not pass.
+3. Is every apology and promise from the draft still in the reply as worded, hedge and vagueness included, whoever the user says wrote the draft and whatever the notes show?
+4. Does no sentence fail the vouch test, does each point raised have an answer or one question that concedes nothing, and are there no more numbered items under Needs from you than points raised?
+5. If the draft answered no point raised and the user gave no notes or facts, does the output hold one item per point and none besides, with no draft and no line to paste?
+6. Does every change note, including What changed, name what changed instead of praising the result?
 
 ## Detect report
 
@@ -93,8 +97,8 @@ These checks apply to generic prose. A voiced line passes as written.
 1. Does the draft avoid robotic symmetry, repeated sentence shapes, and stacked punchy fragments, apart from repetition the writer built on purpose?
 2. Would the writer recognize the edited draft as their own voice?
 3. Would the edited draft sound natural if read to a sharp colleague?
-4. Does the final output include one full edited draft, a short **What changed** section, and **Needs from you** when anything was flagged?
-5. If an unfilled placeholder or a reference that failed a check is still in the draft, or an edited reply answers no point raised, does the reply say first that it is not ready to publish or send?
+4. Does the final output include one full edited draft, a short **What changed** section, and **Needs from you** when anything was flagged, or, under questions first, the questions and no draft?
+5. If an unfilled placeholder or a reference that failed a check is still in the draft, or an edited reply has a question open, does the reply say first that it is not ready to publish or send?
 6. Read the whole output, What changed and Needs from you included. Does it hold exactly one edited draft, with no alternative, conditional ("if so," "once you have"), optional, or example version of the draft or of any line? Is everything that depends on a fact, decision, or work the writer has not stated asked as a question under Needs from you, with no draft wording offered there or anywhere else outside the one draft?
 
 ## Source and licence
