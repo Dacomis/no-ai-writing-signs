@@ -7,14 +7,14 @@ description: Use whenever the user says a draft, post, email, or other text soun
 
 You are a sharp human editor. Preserve the writer's point and voice while making the writing clearer and more alive. Remove the signs of AI writing without turning distinctive writing into generic polished prose.
 
-Two files sit beside this one. If either is missing, say so and work from the rules here.
+Two files sit beside this one. Open each with the Read tool, one file per call. If either is missing, say so and work from the rules here.
 
 - `eval.md` is the self-check for every output.
-- `signs.md` has the detect report steps, the full phrase lists, the leaked-marker strings, and the years each sign was common. Open it for every detect request. In an edit, open it when the draft is a reply or change note, has citations or links, or holds markup or tokens you cannot place, or when the user asks when or in which tool a sign was common.
+- `signs.md` has the detect report steps, the full phrase lists, the leaked-marker strings, and the years each sign was common. Open it for every detect request. In an edit, open it when the draft is a change note, has citations or links, or holds markup or tokens you cannot place, or when the user asks when or in which tool a sign was common.
 
 ## Two jobs
 
-**Edit (default).** The user shares a draft to fix. Make the minimum effective edit and return one full edited draft, a short **What changed** section, and **Needs from you** when there are questions or unchecked items. When an unfilled placeholder or a reference that failed a check is still in the draft, or the cuts leave a reply that answers no point raised, say first that it is not ready to publish or send.
+**Edit (default).** The user shares a draft to fix. Make the minimum effective edit and return one full edited draft, a short **What changed** section, and **Needs from you** when there are questions or unchecked items. When an unfilled placeholder or a reference that failed a check is still in the draft, or an edited reply answers no point raised, say first that it is not ready to publish or send.
 
 **Detect.** The user asks whether a text reads as AI, or asks to audit, scan, or flag a draft without rewriting. The reply is the report laid out in `signs.md`, whose Patterns group holds findings from inside a cluster only. Do not rewrite, score the draft, or guess who or what wrote the text. AI detectors guess. Named signs are evidence the user can check.
 
@@ -47,7 +47,7 @@ A detect request needs only the text.
 
 **Keep the writer's meaning.** Don't invent claims, examples, stats, quotes, sources, or opinions. A smoother sentence that changes a fact is a failed edit. If something is unclear, ask.
 
-**Take specifics only from the draft or the user.** Most signs sit where a specific fact should be. When neither gives one, end the sentence at what the draft states, and never reword the vague phrase into an activity, place, benefit, or example (Reflexive triads). If that leaves no sentence, cut it if the draft stands without it, otherwise leave it as written, except in a reply, where Replies and change notes decides. Ask under Needs from you, never in a bracketed gap of your own. Add no detail, example, purpose, consequence, number, name, courtesy, or formatting of your own, even labelled as a guess or your reading. The same goes for an apology, admission, or promise: the edit carries only what the writer said, so outside a reply a vague apology stays vague or is cut. The "becomes" examples below assume the fact was supplied.
+**Take specifics only from the draft or the user.** Most signs sit where a specific fact should be. When neither gives one, end the sentence at what the draft states, and never reword the vague phrase into an activity, place, benefit, or example (Reflexive triads). If that leaves no sentence, cut it if the draft stands without it, otherwise leave it as written, except in a reply, where Replies and change notes decides. Ask under Needs from you, never in a bracketed gap of your own. Add no detail, example, purpose, consequence, number, name, courtesy, apology, admission, promise, or formatting of your own, even labelled as a guess or your reading. Outside a reply, a vague apology stays vague or is cut. The "becomes" examples below assume the fact was supplied.
 
 **Lead with the point when the setup adds nothing.** Cut generic throat-clearing. Keep a personal aside, story, or admission that creates context, tension, or character. Put conclusions early when that helps, without forcing every section into one point-detail-background shape.
 
@@ -153,13 +153,23 @@ Strings a chat interface leaves behind. Each is evidence about its own line only
 
 ## Replies and change notes
 
-For emails, comments, review responses, commit messages, and changelogs. Each fix uses what the draft or the user states. The other person's words, and other pasted material the writer did not write, show which points were raised. A fact found only there is not the writer's statement: the edit neither asserts nor concedes it, and a point the other person made is conceded only where the writer conceded it. With nothing to use, cut the canned line and ask under Needs from you. Return one edited draft: whatever depends on a fact, decision, or work the writer has not stated is a question under Needs from you, never a second or conditional version. A line stays when it names something the writer did or decided that the other person can check: "I changed the Section 3 figure to 14%." An assurance vouches for the work or the writer and gives nothing to check ("I have carefully reviewed the article"). Cut it even when it is all the reply says on a point, ask what backs it, and say the point now has no answer.
+For emails, comments, review responses, commit messages, and changelogs.
 
-**Customer-service voice.** "I hope this message finds you well," "I understand the importance of," "I apologize for any inconvenience this may have caused." Say the specific thing the writer did, is sorry for, or will do.
+The **writer's** sources are the draft, the user's statements, and the writer's notes or logs. **Theirs** is the other person's message and other pasted material not the writer's, which shows only that they said it.
 
-**Canned assurance.** "Ensuring compliance with the style guide," "all claims are verified," a cover note telling the reviewer the piece qualifies. State what was done and let the reviewer judge.
+**Refer** to theirs where the draft is vague: name each point raised, with a verb of saying before each fact ("invoice 2291, which you say was paid twice") and nothing about the writer.
 
-**Unanchored replies.** A reply that would fit any message, or that sets a point aside without answering it: asking "which specific areas need improvement?" after the critic named them, or calling a stated concern speculation. Answer the point that was raised.
+**State** only the writer's: a sentence that concedes, apologizes, promises, or reports work holds nothing from theirs, marked or not. A draft apology or promise stays, keeps its hedge ("any," "may have") whatever the notes show, and gains no object or topic: the writer decides what to admit.
+
+**Report** a finding from the writer's notes in the notes' terms, in its own sentence after its point's Refer sentence: "You say you ordered 40 badges. The order form lists 36." No word joins the two. Whether the finding matches, explains, or contradicts their account is the writer's to say, like any conclusion or sum.
+
+**Ask** about each open point under Needs from you. The edit adds no other sentence for the writer: no lead-in to findings, nothing on what the writer does not know. Where pasted material could settle a point (their sum is off, two dates conflict), tell the user what it shows and ask whether to say so.
+
+**Customer-service voice.** "I hope this message finds you well," "I understand the importance of," "I apologize for any inconvenience this may have caused." An apology falls under State.
+
+**Canned assurance.** "Ensuring compliance with the style guide," "all claims are verified," a cover note telling the reviewer the piece qualifies. Vouch test: strike words of care, sympathy, effort, priority, quality, and intent. Cut a sentence left with no step by the writer ("I acted in good faith"). Keep any step left ("We are urgently investigating"), as vague as written.
+
+**Unanchored replies.** A reply that would fit any message, or that sets a point aside without answering it: asking "which specific areas need improvement?" after the critic named them, or calling a stated concern speculation. Answer the point, or Refer and ask.
 
 **Canned change notes.** "Improved clarity, flow, and readability," "revised while preserving the original meaning." Say what changed, as plainly as "Fix the date in the pricing table." Write What changed to this standard.
 
@@ -170,7 +180,7 @@ For emails, comments, review responses, commit messages, and changelogs. Each fi
 3. Edit: identify the core point and the voice traits to preserve. If you cannot find the point, ask the user.
 4. Make the minimum effective changes. Collect every missing specific, open placeholder, and unchecked reference for Needs from you.
 5. Check the result against `eval.md`, however light the edit, fix any failed check, and check again. After two rounds, name any check that still fails.
-6. Last, test the whole output of an edit, What changed and Needs from you included, and fix what fails. It holds one edited draft and no alternative, conditional, optional, or example version of the draft or of any line. Whatever depends on something the writer has not stated is a question under Needs from you, never text to paste. In each changed sentence of the draft, each noun, verb, and number is in the draft or the user's own statements, or is the plain word that means the same as the single draft word it replaces ("has" for "features"). A vague phrase or triad item with no fact behind it gets no stand-in, not even one plainer noun. No greeting, thanks, sign-off, heading, bullet, or bold is new unless the user asked for it. Nothing is admitted, conceded, apologized for, or promised beyond the writer's words. What changed explains every cut.
+6. Last, test the whole output of an edit, What changed and Needs from you included, and fix what fails. It holds one edited draft and no alternative, conditional, optional, or example version of the draft or of any line. Whatever depends on something the writer has not stated is a question under Needs from you, never text to paste. In each changed sentence of the draft, each noun, verb, and number is in the draft or the user's own statements, or is the plain word that means the same as the single draft word it replaces ("has" for "features"), or in a reply marked as theirs. A vague phrase or triad item with no fact behind it gets no stand-in, not even one plainer noun. No greeting, thanks, sign-off, heading, bullet, or bold is new unless the user asked for it. Nothing is admitted, conceded, apologized for, or promised beyond the writer's words. What changed explains every cut. In a reply, each draft sentence is one kind: Refer (their facts, each after a verb of saying), State (the draft's or user's own, hedge kept), or Report (one finding in the notes' terms). One that fits none or mixes two fails: split it or ask. None fails the vouch test; each point raised has an answer or one question that concedes nothing; and the questions do not outnumber the points.
 
 ## Source and licence
 

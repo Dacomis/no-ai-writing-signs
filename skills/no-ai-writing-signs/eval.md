@@ -18,7 +18,7 @@ For detect requests, run only the Reading the signs and Detect report sections.
 1. Does the edit preserve the writer's point without adding claims, examples, stats, quotes, sources, or opinions?
 2. Does every rewritten sentence still say what the original said, with no apology, admission, concession, or promise that the writer did not make, and none made more specific than the writer made it?
 3. Where a sentence needed a specific that neither the draft nor the user supplied, was it ended at what the draft states, cut, or left as written (in a reply, handled as Replies and change notes says), and listed under Needs from you, with no bracketed gap and no wording of your own in its place?
-4. Take each changed sentence of the edited draft in turn. Is every noun, verb, and number in it in the draft or the user's own statements, or else the plain word that means the same as the single draft word it replaces ("has" for "features," "wrote" for "authored")? A word that tells the reader a detail, example, purpose, consequence, number, or name neither of them stated fails, and it fails just the same when What changed or Needs from you calls it a guess or your reading. In a reply, a fact found only in the other person's words, or in other pasted material the writer did not write, is stated by neither.
+4. Take each changed sentence of the edited draft in turn. Is every noun, verb, and number in it in the draft or the user's own statements, or else the plain word that means the same as the single draft word it replaces ("has" for "features," "wrote" for "authored")? A word that tells the reader a detail, example, purpose, consequence, number, or name neither of them stated fails, and it fails just the same when What changed or Needs from you calls it a guess or your reading. In a reply, a word found only in the other person's message, or in other pasted material not the writer's, passes only where the sentence marks it as theirs.
 5. Was every vague phrase or triad item with no fact behind it in the draft cut, or left as written where check 3 allows, with nothing standing in for it? Plainer words do not pass here, not even one plainer noun ("teamwork" for "collaboration"): a draft that calls an office "a hub for innovation" and gives no fact for it does not back "a place to try new ideas," which names an activity the draft never stated. Were triad items kept only where the draft gives a fact for each, and the gap asked about under Needs from you?
 6. Is every greeting, thanks, sign-off, heading, bullet, and bold span in the edit one the draft already had or the user asked for?
 7. Does it preserve the writer's distinctive vocabulary, cadence, bluntness, humor, uncertainty, digressions, and level of polish?
@@ -71,10 +71,8 @@ These checks apply to generic prose. A voiced line passes as written.
 
 ## Replies and change notes
 
-1. In a reply, is each customer-service phrase or canned assurance replaced by a specific the draft or the user stated, or else cut and listed under Needs from you?
-2. Did a canned line stay only where it names something the writer did or decided that the other person can check? Was each assurance with nothing stated to back it cut, even where it was all the reply said on a point, with Needs from you asking what backs it and saying that the point now has no answer?
-3. Does the reply answer the point the other person raised, using only what the draft or the user stated, claiming no more than they stated, and conceding only what the writer conceded? Is every fact, figure, and piece of work in it one the writer stated, with none asserted or conceded from the other person's words or from other pasted material the writer did not write?
-4. Does every change note, including What changed, name what changed instead of praising the result?
+1. Does a reply pass the reply tests in the last step of Workflow in `SKILL.md`: each sentence one kind (Refer, State, or Report), the vouch test, and one question for each point left open?
+2. Does every change note, including What changed, name what changed instead of praising the result?
 
 ## Detect report
 
@@ -96,7 +94,7 @@ These checks apply to generic prose. A voiced line passes as written.
 2. Would the writer recognize the edited draft as their own voice?
 3. Would the edited draft sound natural if read to a sharp colleague?
 4. Does the final output include one full edited draft, a short **What changed** section, and **Needs from you** when anything was flagged?
-5. If an unfilled placeholder or a reference that failed a check is still in the draft, or the cuts left a reply that answers no point raised, does the reply say first that it is not ready to publish or send?
+5. If an unfilled placeholder or a reference that failed a check is still in the draft, or an edited reply answers no point raised, does the reply say first that it is not ready to publish or send?
 6. Read the whole output, What changed and Needs from you included. Does it hold exactly one edited draft, with no alternative, conditional ("if so," "once you have"), optional, or example version of the draft or of any line? Is everything that depends on a fact, decision, or work the writer has not stated asked as a question under Needs from you, with no draft wording offered there or anywhere else outside the one draft?
 
 ## Source and licence
