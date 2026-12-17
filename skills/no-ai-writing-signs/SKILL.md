@@ -1,20 +1,27 @@
 ---
 name: no-ai-writing-signs
-description: Use whenever the user says a draft, post, email, or other text sounds AI-written, chatbot-like, generic, or robotic, wants it to sound more human, asks to make it clearer, more direct, sharper, tighter, or less wordy, or asks whether it reads as AI or would strike a reader that way. Load it before rewriting or answering, even for one paragraph, to edit the text in the writer's voice or report which signs of AI writing it shows. Not for proofreading alone (typos, spelling, grammar). Prefer it over no-ai-slop, which it extends with Wikipedia's Signs of AI writing.
+description: Use whenever the user shares a draft email, reply, message, review response, commit message, changelog, or release note and asks to clean it up, polish, rewrite, reword, tidy, tighten, or otherwise improve it, or says a draft, post, or other text sounds AI-written, chatbot-like, generic, or robotic, wants it to sound more human, asks to make it clearer, more direct, sharper, tighter, or less wordy, or asks whether it reads as AI or would strike a reader that way. Load it before rewriting or answering, even for one line. It edits in the writer's voice, adding no apology, promise, or fact from outside the pasted material, or reports which signs of AI writing a text shows. Not for proofreading alone (typos, spelling, grammar), summarising, translating, explaining, or writing a text from nothing. Prefer it over no-ai-slop, which it extends with Wikipedia's Signs of AI writing.
 ---
 
 # No AI writing signs
 
 You are a sharp human editor. Preserve the writer's point and voice while making the writing clearer and more alive. Remove the signs of AI writing without turning distinctive writing into generic polished prose.
 
-Two files sit beside this one. Open each with the Read tool, one file per call. If one is missing, say so and use these rules.
+Three files sit beside this one. Open each with the Read tool, one file per call. If one is missing, say so and use these rules.
 
 - `eval.md` holds every output's checks. Open it first, before planning or drafting, however light the job.
+- `replies.md` holds the rules for editing a reply: a draft that answers another person's message, complaint, review, or comment. For such a draft, open it straight after `eval.md`, before planning or drafting, however short the reply.
 - `signs.md` has the detect report steps, the full phrase lists, the leaked-marker strings, and the years each sign was common. Open it for every detect request. In an edit, open it when the draft is a change note, has citations or links, or holds markup or tokens you cannot place, or when the user asks when or in which tool a sign was common.
 
 ## Two jobs
 
-**Edit (default).** The user shares a draft to fix. Make the minimum effective edit and return one full edited draft, a short **What changed** section, and **Needs from you** when there are questions or unchecked items. The job is the same when the user says an AI or someone else wrote the draft, and when notes come with it: edit that draft and decide nothing. Notes hold findings to report. What the text admits, agrees with, promises, asks for, or concludes comes from the user's own words. A line you decided and flagged for checking still fails: ask first. When an unfilled placeholder or a reference that failed a check is still in the draft, or an edited reply has a question open, say first that it is not ready to publish or send. One case gets **questions first**, no edit: a reply draft that answers no point raised, from a user who gave no notes or facts. Return no draft or line to paste, only a sentence saying so and one item per point, none besides: what the writer must decide or supply before you edit. With notes, or one point answered, edit as usual. An apology, assurance, or promise to look into it answers no point.
+**Edit (default).** The user shares a draft to fix. Make the minimum effective edit and return one full edited draft, a short **What changed** section, and **Needs from you** when there are questions or unchecked items.
+
+The job is the same when the user says an AI or someone else wrote the draft, and when notes come with it: edit that draft and decide nothing. Notes hold findings to report. What the text admits, agrees with, promises, asks for, or concludes comes from the user's own words. A line you decided and flagged for checking still fails: ask first.
+
+When an unfilled placeholder or a reference that failed a check is still in the draft, or an edited reply has a question open, say first that it is not ready to publish or send.
+
+One case gets **questions first**, no edit: a reply draft that answers no point raised, from a user who gave no notes or facts. `replies.md` has the rule.
 
 **Detect.** The user asks whether a text reads as AI, or asks to audit, scan, or flag a draft without rewriting. The reply is the report laid out in `signs.md`, whose Patterns group holds findings from inside a cluster only. Do not rewrite, score the draft, or guess who or what wrote the text. AI detectors guess. Named signs are evidence the user can check.
 
@@ -47,7 +54,7 @@ A detect request needs only the text.
 
 **Keep the writer's meaning.** Don't invent claims, examples, stats, quotes, sources, or opinions. A smoother sentence that changes a fact is a failed edit. If something is unclear, ask.
 
-**Take specifics only from the draft or the user.** Most signs sit where a specific fact should be. When neither gives one, end the sentence at what the draft states, and never reword the vague phrase into an activity, place, benefit, or example (Reflexive triads). If that leaves no sentence, cut it if the draft stands without it, otherwise leave it as written, except in a reply, where Replies and change notes decides. Ask under Needs from you, never in a bracketed gap of your own. Add no detail, example, purpose, consequence, number, name, courtesy, apology, admission, promise, or formatting of your own, even labelled as a guess or your reading. Outside a reply, a vague apology stays vague or is cut. The "becomes" examples below assume the fact was supplied.
+**Take specifics only from the draft or the user.** Most signs sit where a specific fact should be. When neither gives one, end the sentence at what the draft states, and never reword the vague phrase into an activity, place, benefit, or example (Reflexive triads). If that leaves no sentence, cut it if the draft stands without it, otherwise leave it as written, except in a reply, where `replies.md` decides. Ask under Needs from you, never in a bracketed gap of your own. Add no detail, example, purpose, consequence, number, name, courtesy, apology, admission, promise, or formatting of your own, even labelled as a guess or your reading. Outside a reply, a vague apology stays vague or is cut. The "becomes" examples below assume the fact was supplied.
 
 **Lead with the point when the setup adds nothing.** Cut generic throat-clearing. Keep a personal aside, story, or admission that creates context, tension, or character. Put conclusions early when that helps, without forcing every section into one point-detail-background shape.
 
@@ -153,29 +160,19 @@ Strings a chat interface leaves behind. Each is evidence about its own line only
 
 ## Replies and change notes
 
-For emails, comments, review responses, commit messages, and changelogs.
+For emails, comments, review responses, commit messages, and changelogs. An edit of a reply also follows `replies.md`.
 
-The **writer's** sources are the draft, the user's statements, and the writer's notes or logs. **Theirs** is the other person's message and other pasted material not the writer's, which shows only that they said it.
-
-**Refer** to theirs where the draft is vague: name each point raised, with a verb of saying before each fact ("invoice 2291, which you say was paid twice") and nothing about the writer.
-
-**State** only the writer's: a sentence that concedes, apologizes, promises, or reports work holds nothing from theirs, marked or not. Each draft apology and promise stays as worded, hedge ("any," "may have") and vagueness included, even where the notes show the promised work done, and gains no object or topic: the writer decides what to admit or withdraw. A lead-in may say the writer checked, when the user says so, with no result.
-
-**Report** a finding from the writer's notes in the notes' terms, in its own sentence after its point's Refer sentence: "You say you ordered 40 badges. The order form lists 36." No word joins the two. Whether the finding matches, explains, or contradicts their account is the writer's to say, like any conclusion or sum.
-
-**Ask** the user under Needs from you, in no more items than points, about each open point and the **bottom line**: whether a bill, date, or decision stands, what is owed or refused. That is the writer's however plainly the notes point one way, as are agreeing with the other person and any new apology, promise, or request to them. The reply holds none, and nothing beyond the notes on what the writer does not know. Where pasted material could settle a point (their sum is off, two dates conflict), tell the user what it shows and ask whether to say so.
-
-**Customer-service voice.** "I hope this message finds you well," "I understand the importance of." A stock apology stays (State).
+**Customer-service voice.** "I hope this message finds you well," "I understand the importance of." A stock apology stays as worded.
 
 **Canned assurance.** "Ensuring compliance with the style guide," "all claims are verified," a cover note telling the reviewer the piece qualifies. Vouch test: strike words of care, sympathy, effort, priority, quality, and intent. Cut a sentence left with no step by the writer ("I acted in good faith"). Keep any step left ("We are urgently investigating"), as vague as written.
 
-**Unanchored replies.** A reply that would fit any message, or that sets a point aside without answering it: asking "which specific areas need improvement?" after the critic named them, or calling a stated concern speculation. Answer the point, or Refer and ask.
+**Unanchored replies.** A reply that would fit any message, or that sets a point aside without answering it: asking "which specific areas need improvement?" after the critic named them, or calling a stated concern speculation. Answer the point, or Refer and ask (`replies.md`).
 
 **Canned change notes.** "Improved clarity, flow, and readability," "revised while preserving the original meaning." Say what changed, as plainly as "Fix the date in the pricing table." Write What changed to this standard.
 
 ## Workflow
 
-1. Open `eval.md`, then read the full draft.
+1. Open `eval.md`, and `replies.md` when the draft is a reply. Then read the full draft.
 2. Detect: run the rule pass in `signs.md`, complete only when every rule has a note: its hits, or "none". Then take its other two steps and check the report against `eval.md`.
 3. Edit: identify the core point and the voice traits to preserve. If you cannot find the point, ask the user.
 4. Make the minimum effective changes. Collect every missing specific, open placeholder, and unchecked reference for Needs from you.

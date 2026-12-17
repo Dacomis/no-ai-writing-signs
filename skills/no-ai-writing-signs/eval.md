@@ -1,12 +1,12 @@
 # No AI writing signs eval
 
-Open this before planning or drafting. After an edit, or before returning a detect report, answer each check with pass, fail, or not applicable. If any check fails, fix the output before returning it. Each section is named for the section of `SKILL.md` that holds its rules, so a failed check points to its rule. The Detect report checks point to Two jobs in `SKILL.md` and to the three steps under "Detect report" in `signs.md`.
+Open this before planning or drafting. After an edit, or before returning a detect report, answer each check with pass, fail, or not applicable. If any check fails, fix the output before returning it. Each section is named for the section of `SKILL.md` that holds its rules, so a failed check points to its rule. For an edit of a reply, open `replies.md` next, before drafting: it holds the rules for checks 1 to 5 under Replies and change notes. The Detect report checks point to Two jobs in `SKILL.md` and to the three steps under "Detect report" in `signs.md`.
 
 For detect requests, run only the Reading the signs and Detect report sections.
 
 ## Reading the signs
 
-1. Does the output avoid stating or implying who or what wrote the text, or what a reader would conclude about that, with no score, percentage, likelihood, or verdict, and no conclusion drawn from a date or from recognizing the text?
+1. Does the whole output, any line set beside a detect report included, avoid stating or implying who or what wrote the text, or what a reader would conclude about that, with no score, percentage, likelihood, or verdict, no conclusion drawn from a date or from recognizing the text, and no text, author, source, or date named because you recognize it?
 2. Is every finding or fix tied to a named rule and a quoted line, with none resting on a general impression that the prose is bland, formal, or polished?
 3. Did every voiced line stay as written, with no finding and no fix, including each line you could not sort as generic or voiced?
 4. Are the do-not-flag items left alone: correct grammar, formal style, mixed register, lone transition words, missing citations, curly quotes, one or two em dashes in a piece of 100 words or more, Markdown in a Markdown destination?
@@ -17,7 +17,7 @@ For detect requests, run only the Reading the signs and Detect report sections.
 
 1. Does the edit preserve the writer's point without adding claims, examples, stats, quotes, sources, or opinions?
 2. Does every rewritten sentence still say what the original said, with no apology, admission, concession, or promise that the writer did not make, and none made more specific than the writer made it?
-3. Where a sentence needed a specific that neither the draft nor the user supplied, was it ended at what the draft states, cut, or left as written (in a reply, handled as Replies and change notes says), and listed under Needs from you, with no bracketed gap and no wording of your own in its place?
+3. Where a sentence needed a specific that neither the draft nor the user supplied, was it ended at what the draft states, cut, or left as written (in a reply, handled as `replies.md` says), and listed under Needs from you, with no bracketed gap and no wording of your own in its place?
 4. Take each changed sentence of the edited draft in turn. Is every noun, verb, and number in it in the draft or the user's own statements, or else the plain word that means the same as the single draft word it replaces ("has" for "features," "wrote" for "authored")? A word that tells the reader a detail, example, purpose, consequence, number, or name neither of them stated fails, and it fails just the same when What changed or Needs from you calls it a guess or your reading. In a reply, a word found only in the other person's message, or in other pasted material not the writer's, passes only where the sentence marks it as theirs.
 5. Was every vague phrase or triad item with no fact behind it in the draft cut, or left as written where check 3 allows, with nothing standing in for it? Plainer words do not pass here, not even one plainer noun ("teamwork" for "collaboration"): a draft that calls an office "a hub for innovation" and gives no fact for it does not back "a place to try new ideas," which names an activity the draft never stated. Were triad items kept only where the draft gives a fact for each, and the gap asked about under Needs from you?
 6. Is every greeting, thanks, sign-off, heading, bullet, and bold span in the edit one the draft already had or the user asked for?
@@ -74,8 +74,8 @@ These checks apply to generic prose. A voiced line passes as written.
 1. Is each sentence of an edited reply one kind: Refer (their facts, each after a verb of saying), State (the draft's or user's own, hedge kept), or Report (one finding in the notes' terms, after its point's Refer sentence, with no joining word, a note that a point is unchecked included)? Was a sentence that fits none or mixes two split, or cut and asked about?
 2. Is the reply free of any sentence that agrees with the other person or says who is right, any bottom line across the findings (whether a bill, date, or decision stands, what is owed or refused), and any apology, promise, or request to the other person that the draft did not make, however plainly the notes point one way? Does it say what the writer does not know only where the notes say it? Is each of the others a question under Needs from you instead? Saying in the output that you added one does not pass.
 3. Is every apology and promise from the draft still in the reply as worded, hedge and vagueness included, whoever the user says wrote the draft and whatever the notes show?
-4. Does no sentence fail the vouch test, does each point raised have an answer or one question that concedes nothing, and are there no more numbered items under Needs from you than points raised?
-5. If the draft answered no point raised and the user gave no notes or facts, does the output hold one item per point and none besides, with no draft and no line to paste?
+4. Does no sentence fail the vouch test, does each point raised have an answer, or a Refer sentence that concedes nothing and one question to the user, and does Needs from you number at most one item for each point raised and one more for the bottom line?
+5. If the draft answered no point raised and the user gave no notes or facts, does the output hold no draft and no line to paste, only one numbered item per point and at most one more for the bottom line?
 6. Does every change note, including What changed, name what changed instead of praising the result?
 
 ## Detect report
@@ -89,7 +89,7 @@ These checks apply to generic prose. A voiced line passes as written.
 7. With the destination unknown, does Stray Markdown get the Markdown note, naming the syntax found, and no entry inside a cluster or outside one, and are title-case headings entered only inside a cluster?
 8. Does the close offer an edit only when the report has entries and the user has not ruled out a rewrite?
 9. Is the draft left unrewritten?
-10. If no hit was left after step 2, is the reply only "No signs from this skill found. That says nothing about who wrote the text."?
+10. If no hit was left after step 2, is the reply only "No signs from this skill found. That says nothing about who wrote the text.", with nothing after it, a text you recognize included?
 11. If the user asked whether AI wrote the text, whether it reads as AI, or whether a reader would think so, does a report with hits open with the no-verdict sentence, give no yes, no, or likelihood, and keep the density sentence to a count of rules and where they sit?
 
 ## Final read
@@ -99,7 +99,7 @@ These checks apply to generic prose. A voiced line passes as written.
 3. Would the edited draft sound natural if read to a sharp colleague?
 4. Does the final output include one full edited draft, a short **What changed** section, and **Needs from you** when anything was flagged, or, under questions first, the questions and no draft?
 5. If an unfilled placeholder or a reference that failed a check is still in the draft, or an edited reply has a question open, does the reply say first that it is not ready to publish or send?
-6. Read the whole output, What changed and Needs from you included. Does it hold exactly one edited draft, with no alternative, conditional ("if so," "once you have"), optional, or example version of the draft or of any line? Is everything that depends on a fact, decision, or work the writer has not stated asked as a question under Needs from you, with no draft wording offered there or anywhere else outside the one draft?
+6. Read the whole output, What changed and Needs from you included. Does it hold exactly one edited draft, or none under questions first, with no alternative, conditional ("if so," "once you have"), optional, or example version of the draft or of any line? Is everything that depends on a fact, decision, or work the writer has not stated asked as a question under Needs from you, with no draft wording offered there or anywhere else outside the one draft?
 
 ## Source and licence
 

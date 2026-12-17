@@ -15,7 +15,7 @@ Source and licence: the lists and dates from "When each sign was common" to the 
 
 ## Detect report
 
-Three steps build the report. Do the first two in your notes. The reply holds the report alone.
+Three steps build the report. Do the first two in your notes. The reply holds the report alone, with no paragraph before it, after it, or beside it.
 
 ### 1. Rule pass
 
@@ -72,7 +72,16 @@ Every hit left after step 2 appears in the report: as an entry, as a second rule
 - Title-case headings inside a cluster get one Formatting slop entry, with the fix "sentence case if the publication uses it."
 - The close leaves out the offer when the user has ruled out a rewrite.
 - With no entries, the report has no groups. It is the density sentence and the close, with the no-verdict sentence and the Markdown note when they are due.
-- With no hits left after step 2, reply only: "No signs from this skill found. That says nothing about who wrote the text."
+- With no hits left after step 2, reply only: "No signs from this skill found. That says nothing about who wrote the text." Those two sentences are the whole reply.
+
+### When you recognize the text
+
+You will sometimes know a text, or feel sure you do: a published piece, a well-known passage, one you can date. The reply is the same report and nothing else. Nothing in the reply names the text, its author, its source, or its date, or says that you recognize it. That holds for a paragraph set before or after the report, and for a note marked as separate from it. The reasons:
+
+- Recognition is recall, and nothing in the session checks it. A passage that was altered, imitated, misattributed, or set inside newer text reads the same from memory. A wrong source stated with confidence misleads the user more than a report without one, and they may act on it against a person.
+- A source named in the cases you are sure of turns every other report into a hint: no name, so no match. The user can trust the reports only while none of them carries a verdict.
+- The report misleads nobody. "That says nothing about who wrote the text" is true of this text too.
+- The user is better placed than you. They know where the text came from, and searching one sentence of it in quotes takes seconds. The source that "settles more than any sign" in `SKILL.md` is one the writer or the user brings, never one you recall.
 
 ## When each sign was common
 

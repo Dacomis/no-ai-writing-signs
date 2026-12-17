@@ -218,7 +218,7 @@ Every sign listed on the related pages, including the ones that repeat a row abo
 | 127 | Transclusion of maintenance banners | Signs of AI use in comments | dropped | Same as row 44. |
 | 128 | Chat log disclosures | Signs of AI use in comments | new rule | Chat residue, signs.md ("You said:"). |
 | 129 | Canned unblock requests: generic language | Signs of AI use in comments | new rule | Unanchored replies and Customer-service voice, signs.md. |
-| 130 | Canned unblock requests: half-hearted apologies | Signs of AI use in comments | new rule | Customer-service voice, signs.md ("I apologize for any ... I may have caused"). In an edit of a reply, an apology in the draft stays as worded (State). |
+| 130 | Canned unblock requests: half-hearted apologies | Signs of AI use in comments | new rule | Customer-service voice, signs.md ("I apologize for any ... I may have caused"). In an edit of a reply, an apology in the draft stays as worded (State, in `replies.md`). |
 | 131 | Canned reports | Signs of AI use in comments | merged | Formatting slop, signs.md. |
 | 132 | Sealioning and wikilawyering | Signs of AI use in comments | dropped | Conduct in a dispute, which an edit to one text cannot show. The page calls it a poor indicator alone. |
 | 133 | "Claude (Anthropic)" disclosures | Signs of AI use in comments | operating rule | Reading the signs: a disclosure of AI assistance stays in the draft and is no finding. |
