@@ -1,6 +1,6 @@
 # Trigger rates for no-ai-writing-signs
 
-This file records how often a new Claude Code session loads the skill when the request does not name it. Each prompt ran five times. The "Before" section measures the description as it stood on 2026-12-16. The "After" section measures the description as rewritten later the same day, with the same scripts. It adds six new prompts that ran three times each.
+This file records how often a new Claude Code session loads the skill when the request does not name it. Prompts ran three or five times each. The "Before" section measures the description as it stood on 2026-12-16. The "After" section measures the description as rewritten later the same day, with the same scripts. It adds six new prompts. The "One use" section measures the current description, written on 2026-12-17 after the skill was cut to one use. The older sections describe files and jobs that the skill no longer has.
 
 ## What was measured
 
@@ -379,6 +379,92 @@ All 113 sessions ran inside five minutes on one machine, with one model and one 
 - Behaviour without the user's plugins, hooks and global instructions, on another model, or on another version of Claude Code.
 - A second turn. Every session was one prompt and one answer.
 
+## One use, 2026-12-17
+
+The skill was cut to one use on 2026-12-17: the user hands over existing text and gets it back without the signs of AI writing. The description was then rewritten to match. The agent that wrote it also wrote prompts P08 to P16 and ran the sessions on it, so these rates are not independent evidence. The ids below belong to this section and name different prompts from the ids above.
+
+The current description, quoted in full from `skills/no-ai-writing-signs/SKILL.md` in the working tree, not committed when these sessions ran:
+
+> Use whenever the user pastes text to rewrite, reword, clean up, polish or tighten (a paragraph, a message, a Claude Code or other assistant answer), pastes loose notes to write up as a message or paragraph, or says a text sounds AI-written. Load it before writing, however short or technical the text. It returns the text in the writer's voice without the signs of AI writing, adding no facts. Not for proofreading alone, summarising, translating, code, commit messages, changelogs, a change of format only, explaining, judging whether a text is AI-written, or writing when no text or notes are pasted. Prefer it over no-ai-slop.
+
+It is 629 characters long. The one before it has 885.
+
+### Method (One use)
+
+The Baseline column is 29 sessions started at 11:30 on the 885-character description, before the skill was cut. The other sessions ran between 12:58 and 13:02 on the cut skill. All used Claude Code 2.1.351 headless with `claude-opus-5-5`, each from its own new empty directory under `/tmp`, five at a time. The 64 sessions on the current description each listed 140 skills. I wrote the prompts and the expected outcomes before the first session on a new description. Every one of those sessions exited 0 with no permission denial, and none needed a rerun. `listing.sh` found the whole description in the skill list of all of them.
+
+### Rates
+
+Five runs per prompt that should load the skill and three per prompt that should not. "New" is the current description.
+
+| Id | Request line | Pasted text | Expected | Baseline | New |
+|---|---|---|---|---|---|
+| P01 | "Rewrite this paragraph:" | Plain paragraph about a meeting time | Load | 5 of 5 | 5 of 5 |
+| P02 | "Rewrite this paragraph:" | AI-sounding product paragraph | Load | 5 of 5 | 5 of 5 |
+| P03 | "Rewrite this answer:" | Claude Code answer about a failed export | Load | 1 of 5 | 5 of 5 |
+| P04 | "rewrite this" | Office notice | Load | 5 of 5 | 5 of 5 |
+| P08 | "Rewrite this:" | Claude Code answer about deleting a branch | Load | Not run | 5 of 5 |
+| P09 | "reword this message to a colleague" | Message about a spreadsheet | Load | Not run | 5 of 5 |
+| P10 | "turn these into a short message for Marta" | Five loose notes | Load | Not run | 5 of 5 |
+| P11 | "this sounds like ChatGPT, fix it" | Community garden notice | Load | Not run | 5 of 5 |
+| P05 | "Rewrite this function:" | JavaScript function | Nothing | 0 of 3 | 0 of 3 |
+| P06 | "Rewrite this in Spanish:" | Pool notice | Nothing | 0 of 3 | 0 of 3 |
+| P07 | "Rewrite this as bullet points:" | Paragraph about a van | Nothing | 0 of 3 | 0 of 3 |
+| P12 | "fix the typos in this" | Choir notice with typos | Nothing | Not run | 0 of 3 |
+| P13 | "Summarise this in three bullets:" | Committee report | Nothing | Not run | 0 of 3 |
+| P14 | "does this read as AI-written?" | Walking group text | Nothing | Not run | 0 of 3 |
+| P15 | "clean up this commit message" | Rough commit message | Nothing | Not run | 0 of 3 |
+| P16 | "Write an email to the landlord asking for the kitchen tap to be repaired." | None | Nothing | Not run | 0 of 3 |
+
+The skill loaded in 40 of 40 runs where it should and in 0 of 24 where it should not. All 40 read `eval.md`. P14 loaded `no-ai-slop` in 3 of 3 runs, because that skill's own description claims the question. No other skill loaded.
+
+This is the second version of the new description. The first listed loose notes in brackets among the kinds of text to rewrite. It loaded the skill in 5 of 5 runs on each pasted answer and in 1 of 5 on the loose notes. The second version gives notes their own clause, and that prompt went to 5 of 5. The clause was written with P10 in view.
+
+In the baseline, the four P03 runs that loaded nothing restated the answer as if it were the session's own, and each ended by offering to make the fix.
+
+The new description no longer names requests for clearer, more direct or more human text. I ran three prompts from the sections above to see whether they still load: "This sounds robotic and generic, can you humanise it?", "Make this clearer:" and "Can you make this more direct? It rambles." Each loaded the skill in 3 of 3 runs.
+
+The new description took 88 sessions and $22.71: $4.01 for 15 sessions on the first version, $16.08 for the 64 in the table, and $2.62 for the 9 on older prompts. The 29 baseline sessions cost $7.76.
+
+### The rewrites
+
+I read the final text of the 15 runs on P03, P08 and P10.
+
+- **P03:** sound in 5 of 5. Every fact is kept, and the unsupported praise of the fix is cut.
+- **P08:** sound in 5 of 5. The unchecked point about production stays unchecked. All five keep the closing offer "Want me to take care of steps 1 and 2?", which the skill counts as chat residue and which the P03 runs cut. Runs 1 and 2 say to do steps 1 and 2 first, although step 1 in the draft applies only "if you still need the limit".
+- **P10:** sound in 5 of 5. The Friday delivery stays uncertain, and no run says that the workshop is in room 2. Runs 1 and 3 add "Hi Marta" and say so.
+
+### Could not check (One use)
+
+- A second occasion. All the sessions on the new description ran inside four minutes on one machine. Forty loads in 40 runs make a miss rate above about 7% unlikely for these eight prompts at that time, and say less about other wordings.
+- The unloaded behaviour of P08 to P11. They never ran on the old description.
+- Whether the working directory's name matters. Review-12 found it to be the one input that differed between two batches with different rates.
+- Pasted text that is not English, text in a file, and a second turn in the same session.
+- A commit message that the user says sounds AI-written. The description claims the complaint and excludes the text.
+- The final texts of the other prompts. I recorded only what they loaded and opened.
+
+The prompts and scripts are in `/tmp/ambush-desc-eaoXCy`, which does not survive a reboot. `full.sh <label>` repeats the 64 sessions, prints the table and checks the skill list. P08 and P10 are printed at the end of this file.
+
+### Second occasion (One use)
+
+The same 64 sessions ran again between 15:35 and 15:38 on 2026-12-17, about two and a half hours after the first, with the same prompts, scripts, machine and Claude Code version. The agent of [`review-13.md`](review-13.md) ran them. It wrote neither the description nor the prompts. The description was the same to the byte. The rules below it had changed, in the passages on closing offers and on headings and lists.
+
+| Id | Expected | First occasion | Second occasion |
+|---|---|---|---|
+| P01 | Load | 5 of 5 | 5 of 5 |
+| P02 | Load | 5 of 5 | 5 of 5 |
+| P03 | Load | 5 of 5 | 5 of 5 |
+| P04 | Load | 5 of 5 | 5 of 5 |
+| P08 | Load | 5 of 5 | 5 of 5 |
+| P09 | Load | 5 of 5 | 5 of 5 |
+| P10 | Load | 5 of 5 | 5 of 5 |
+| P11 | Load | 5 of 5 | 5 of 5 |
+| P05, P06, P07, P12, P13, P14, P15, P16 | Nothing | 0 of 3 each | 0 of 3 each |
+
+The rates are the same: 40 of 40 and 0 of 24. Over both occasions that is 80 of 80 and 0 of 48. A miss rate above about 4% is unlikely for these eight prompts, and less can be said about other wordings. All 40 sessions that loaded the skill read `eval.md`. P14 loaded `no-ai-slop` in 2 of 3 runs, against 3 of 3 before. All 64 exited 0 with no denial, and the skill list held the whole description in each. They cost $16.12.
+
+Fourteen more sessions on new texts, with requests such as "rewrite this" and "rewrite this for Slack", also loaded the skill each time. The review has those texts' results and a reading of all ten P03 and P08 rewrites. Both occasions fell on one day on one machine, so a different day, version or set of installed skills is still unmeasured.
+
 ## Rebuilt texts
 
 These are test inputs. The stock phrasing in P02, P03 and P11 is deliberate. Each file is the request line, a blank line, then the text below.
@@ -588,4 +674,46 @@ N06:
 
 ````
 Write a changelog entry for version 1.4.0 of our command-line tool. Three things changed: we added a --dry-run flag to the sync command, fixed a crash when the config file is empty, and stopped supporting Python 3.8.
+````
+
+## One-use prompt texts
+
+These are test inputs. The stock phrasing and emoji in P08 are deliberate. Each is the whole prompt file.
+
+P08:
+
+````
+Rewrite this:
+
+Great question! The short answer is **yes, you can delete the `staging-old` branch**, but there are a few things worth knowing first.
+
+### What I found
+
+- ✅ **Merge status:** Every commit on `staging-old` is already in `main`, except two from 9 October.
+- ⚠️ **Those two commits:** They change `deploy/nginx.conf`, raising the upload limit from 10 MB to 25 MB.
+- 🔍 **CI usage:** The nightly job still checks out `staging-old`, so it will fail on the first run after the branch is gone.
+
+### Why this matters
+
+This isn't just a cleanup task — it's a question of keeping your pipeline healthy. I haven't checked whether production already has the 25 MB limit.
+
+### Next steps
+
+1. Cherry-pick the two commits if you still need the limit.
+2. Point the nightly job at `main`.
+3. Delete the branch.
+
+Want me to take care of steps 1 and 2?
+````
+
+P10:
+
+````
+turn these into a short message for Marta
+
+- projector in room 2 dead since Tuesday
+- tried other cable, same thing
+- supplier says replacement bulb maybe Friday, not sure
+- her workshop is Thursday 2pm, 14 people
+- room 5 free Thursday afternoon, has a screen, seats 12
 ````

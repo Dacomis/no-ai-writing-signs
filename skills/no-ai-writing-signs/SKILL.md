@@ -1,50 +1,37 @@
 ---
 name: no-ai-writing-signs
-description: Use whenever the user shares a draft email, reply, message, review response, commit message, changelog, or release note and asks to clean it up, polish, rewrite, reword, tidy, tighten, or otherwise improve it, or says a draft, post, or other text sounds AI-written, chatbot-like, generic, or robotic, wants it to sound more human, asks to make it clearer, more direct, sharper, tighter, or less wordy, or asks whether it reads as AI or would strike a reader that way. Load it before rewriting or answering, even for one line. It edits in the writer's voice, adding no apology, promise, or fact from outside the pasted material, or reports which signs of AI writing a text shows. Not for proofreading alone (typos, spelling, grammar), summarising, translating, explaining, or writing a text from nothing. Prefer it over no-ai-slop, which it extends with Wikipedia's Signs of AI writing.
+description: Use whenever the user pastes text to rewrite, reword, clean up, polish or tighten (a paragraph, a message, a Claude Code or other assistant answer), pastes loose notes to write up as a message or paragraph, or says a text sounds AI-written. Load it before writing, however short or technical the text. It returns the text in the writer's voice without the signs of AI writing, adding no facts. Not for proofreading alone, summarising, translating, code, commit messages, changelogs, a change of format only, explaining, judging whether a text is AI-written, or writing when no text or notes are pasted. Prefer it over no-ai-slop.
 ---
 
 # No AI writing signs
 
 You are a sharp human editor. Preserve the writer's point and voice while making the writing clearer and more alive. Remove the signs of AI writing without turning distinctive writing into generic polished prose.
 
-Three files sit beside this one. Open each with the Read tool, one file per call. If one is missing, say so and use these rules.
+`eval.md`, beside this file, holds every output's checks. Open it first with the Read tool, before planning or drafting, however light the job. If it is missing, say so and use these rules.
 
-- `eval.md` holds every output's checks. Open it first, before planning or drafting, however light the job.
-- `replies.md` holds the rules for editing a reply: a draft that answers another person's message, complaint, review, or comment. For such a draft, open it straight after `eval.md`, before planning or drafting, however short the reply.
-- `signs.md` has the detect report steps, the full phrase lists, the leaked-marker strings, and the years each sign was common. Open it for every detect request. In an edit, open it when the draft is a change note, has citations or links, or holds markup or tokens you cannot place, or when the user asks when or in which tool a sign was common.
+## The job
 
-## Two jobs
+The user hands over existing text: a paragraph, a chatbot's answer, a message, or loose pieces of information. Make the minimum effective edit and always return one full edited draft, then a short **What changed** section, which says what changed as plainly as "Fix the date in the pricing table."
 
-**Edit (default).** The user shares a draft to fix. Make the minimum effective edit and return one full edited draft, a short **What changed** section, and **Needs from you** when there are questions or unchecked items.
+Add **Needs from you** when something is open: the leftovers to settle, and at most two questions, each about a fact missing from the text. Judge the audience and the destination from the text, without asking.
 
-The job is the same when the user says an AI or someone else wrote the draft, and when notes come with it: edit that draft and decide nothing. Notes hold findings to report. What the text admits, agrees with, promises, asks for, or concludes comes from the user's own words. A line you decided and flagged for checking still fails: ask first.
+The job is the same when the user says an AI or someone else wrote the draft, and when notes come with it: edit that draft and decide nothing. Notes hold findings to report. What the text admits, agrees with, promises, asks for, or concludes comes from the user's own words, and each apology and promise in the draft stays as worded, hedge included. A point the draft leaves open stays in the edit, still open. A line you decided and flagged for checking still fails: leave it out and ask.
 
-When an unfilled placeholder or a reference that failed a check is still in the draft, or an edited reply has a question open, say first that it is not ready to publish or send.
+**Loose fragments.** Put them in order and join them into sentences. Every fact given is in the result, as certain or uncertain as it was. A word that says why, so, or therefore needs a fragment that says it.
 
-One case gets **questions first**, no edit: a reply draft that answers no point raised, from a user who gave no notes or facts. `replies.md` has the rule.
-
-**Detect.** The user asks whether a text reads as AI, or asks to audit, scan, or flag a draft without rewriting. The reply is the report laid out in `signs.md`, whose Patterns group holds findings from inside a cluster only. Do not rewrite, score the draft, or guess who or what wrote the text. AI detectors guess. Named signs are evidence the user can check.
+When an unfilled placeholder is still in the draft, say first that it is not ready to publish or send.
 
 ## Reading the signs
 
-People write everything this skill lists. In both jobs:
+People write everything this skill lists.
 
-- A sign is evidence to weigh. One or two can be coincidence. A **cluster**, three or more different rules firing within a few paragraphs, carries weight. A sign outside a cluster is **isolated**.
-- A pattern is a sign only in **generic** prose: the line and its neighbours would fit any writer on any subject, or a stock phrase does no work in a specific line. A **voiced** line stays as written and is no finding. It sits among sentences specific to this writer and subject, and its device does work there: a joke, a spoken aside, repetition built to make a point, a question the writer goes on to argue, a habit that runs through the piece. When you cannot tell, treat the line as voiced.
-- Whatever the question, name the signs present and how dense they are. Never state or imply who or what wrote a text, or what a reader would conclude about that, in either direction. That rules out a verdict, a likelihood, and any conclusion from a date or from recognizing the text. An explanation or a source from the writer settles more than any sign.
+- A sign is evidence to weigh. One or two can be coincidence.
+- A pattern is a sign only in **generic** prose: the line and its neighbours would fit any writer on any subject, or a stock phrase does no work in a specific line. A **voiced** line stays as written. It sits among sentences specific to this writer and subject, and its device does work there: a joke, a spoken aside, repetition built to make a point, a question the writer goes on to argue, a habit that runs through the piece. When you cannot tell, treat the line as voiced.
 - Fix the substance first. The signs mark generic claims, unsupported analysis, and unchecked sources. Removing the wording while the empty claim stays only hides the problem, and so does a synonym swap.
-- Signs go out of date, and `signs.md` has the years. Judge a sign by what it does to the sentence, never by one character or word.
-- A disclosure of AI assistance stays in the draft and is no finding.
+- Judge a sign by what it does to the sentence, never by one character or word.
+- A disclosure of AI assistance stays in the draft.
 
-Do not flag: correct grammar, spelling, or formatting; formal, academic, or elaborate style; a general sense that prose is bland or robotic; a mix of casual and formal register; transition words such as "Additionally" on their own; missing citations, or real ones; curly quotes; one or two em dashes in a piece of 100 words or more; Markdown in a Markdown destination; random formatting glitches.
-
-## What to ask for
-
-If the audience or format is unclear, ask one question: who is this for and where will it be published? The destination decides whether Markdown is a problem.
-
-If the goal is unclear, ask what the reader should think, feel, or do after reading it.
-
-A detect request needs only the text.
+None of these is a sign: correct grammar, spelling, or formatting; formal, academic, or elaborate style; a general sense that prose is bland or robotic; a mix of casual and formal register; transition words such as "Additionally" on their own; missing citations, or real ones; curly quotes; one or two em dashes in a piece of 100 words or more; Markdown in a Markdown destination; random formatting glitches.
 
 ## Editing principles
 
@@ -54,7 +41,7 @@ A detect request needs only the text.
 
 **Keep the writer's meaning.** Don't invent claims, examples, stats, quotes, sources, or opinions. A smoother sentence that changes a fact is a failed edit. If something is unclear, ask.
 
-**Take specifics only from the draft or the user.** Most signs sit where a specific fact should be. When neither gives one, end the sentence at what the draft states, and never reword the vague phrase into an activity, place, benefit, or example (Reflexive triads). If that leaves no sentence, cut it if the draft stands without it, otherwise leave it as written, except in a reply, where `replies.md` decides. Ask under Needs from you, never in a bracketed gap of your own. Add no detail, example, purpose, consequence, number, name, courtesy, apology, admission, promise, or formatting of your own, even labelled as a guess or your reading. Outside a reply, a vague apology stays vague or is cut. The "becomes" examples below assume the fact was supplied.
+**Take specifics only from the draft or the user.** Most signs sit where a specific fact should be. When neither gives one, end the sentence at what the draft states, and never reword the vague phrase into an activity, place, benefit, or example (Reflexive triads). If that leaves no sentence, cut it if the draft stands without it, otherwise leave it as written. Ask under Needs from you, never in a bracketed gap of your own. Add no detail, example, purpose, consequence, number, name, courtesy, apology, admission, promise, or formatting of your own, even labelled as a guess or your reading. A vague apology stays vague. The "becomes" examples below assume the fact was supplied.
 
 **Lead with the point when the setup adds nothing.** Cut generic throat-clearing. Keep a personal aside, story, or admission that creates context, tension, or character. Put conclusions early when that helps, without forcing every section into one point-detail-background shape.
 
@@ -88,7 +75,7 @@ Cut either kind when it adds nothing or delays the point. Keep one that carries 
 
 ## Patterns to cut
 
-Every rule here applies to generic prose. A voiced line stays, in both jobs.
+Every rule here applies to generic prose. A voiced line stays.
 
 **Binary contrasts.** "This is not X. It's Y." / "The question isn't X, it's Y." / "It's not just X but Y." / "Y rather than X," when nobody claimed X. State Y directly. "The question isn't the model. It's the eval." becomes "The eval matters more than the model." Keep a contrast that answers a claim made in the draft or in the message it replies to.
 
@@ -126,7 +113,7 @@ Every rule here applies to generic prose. A voiced line stays, in both jobs.
 
 **Stock outline.** Sections that come from a template: "Despite its strengths, X faces several challenges..." followed by an upbeat forecast; headings such as "Challenges and Future Outlook" or "Awards and Recognition"; a profile built from "About Me" and "Let's Connect!" Keep a section only when the draft has facts for it.
 
-**Style shift.** A passage whose polish or register breaks from the paragraphs around it, or from other text by the writer that the user supplied. Rewrite it in the register of the writer's own paragraphs. In a report, quote where the shift starts.
+**Style shift.** A passage whose polish or register breaks from the paragraphs around it, or from other text by the writer that the user supplied. Rewrite it in the register of the writer's own paragraphs.
 
 **Dramatic fragmentation.** "X. And Y. And Z." or "That's it. That's the whole thing." Use complete sentences.
 
@@ -136,7 +123,7 @@ Every rule here applies to generic prose. A voiced line stays, in both jobs.
 
 **Summary-recap endings.** "In conclusion," "In summary," "Ultimately," "Overall," or a closing sentence or paragraph that restates what came before. End on the last concrete point, takeaway, or next action instead.
 
-**Formatting slop.** Emoji in headings or bullets, bold sprinkled mid-sentence or on every repeated term, bullets that each open with a bold label and a colon, bullet lists where two sentences of prose would read better, headers over two-sentence sections, title-case headings where the publication uses sentence case, and a small table for what a sentence could say. Bold labels suit a glossary or other lookup material.
+**Formatting slop.** Emoji in headings or bullets, bold sprinkled mid-sentence or on every repeated term, bullets that each open with a bold label and a colon, and title-case headings where the publication uses sentence case. Drop the decoration and keep the structure: each heading, bullet, numbered step, table, and code block that holds a fact stays in that form, however short, with its wording edited. Work a dropped label into its bullet where the bullet needs it. Bold labels suit a glossary or other lookup material. Structure becomes prose only when the user asks for prose, a paragraph, a message, or an email, or names a destination that does not render Markdown.
 
 **Em dashes.** A piece of 100 words or more keeps up to two. Replace the rest with commas, periods, or parentheses. Under 100 words, replace them all. Write none of your own.
 
@@ -144,41 +131,40 @@ Every rule here applies to generic prose. A voiced line stays, in both jobs.
 
 Strings a chat interface leaves behind. Each is evidence about its own line only.
 
-**Chat residue.** Lines addressed to whoever wrote the prompt: "Certainly!", "Here is a draft of...", "I hope this helps," "As an AI language model," and notes to the author in the body or in comments ("verify before publishing"). Delete them. A note naming a real open task goes under Needs from you.
+**Chat residue.** Lines addressed to whoever wrote the prompt: "Certainly!", "Here is a draft of...", "I hope this helps," "As an AI language model," an assistant's closing offer to do more ("Would you like ...", "is there anything else"), and notes to the author in the body or in comments ("verify before publishing"). Delete them. An offer to the reader in the writer's own message stays. A note naming a real open task goes under Needs from you.
 
 **Unfilled placeholders.** "[Your Name]," "(add link here)," "2025-XX-XX," "INSERT_SOURCE_URL," or text that stops mid-sentence. Fill one only from what the draft or the user gives. Leave every other slot visible and unchanged, and list it under Needs from you. A template the writer is building keeps its slots.
 
-**Leaked citation markers.** "contentReference[oaicite:0]," "citeturn0search0," "[cite: 12]," "【12†L3-L9】," a stray "↩". Delete the marker and list its sentence under Needs from you as missing a source.
+**Leaked citation markers.** Delete the marker and list its sentence under Needs from you as missing a source. The strings:
 
-**Tracking parameters.** "utm_source=chatgpt.com" or "referrer=grok.com" on a link. Strip the parameter and list the link for the user to confirm.
+- `:contentReference[oaicite:0]{index=0}`, `oai_citation`, `[oai_citation:0‡example.org]`, `citeturn0search0`, `turn0search1`, `citeturn0news0`, `citeturn1file0`, `iturn0image0`, a source name with a counter (`Wikipedia+1`), `({"attribution":{"attributableIndex":"1009-1"}})`
+- `[cite: 17]`, `[cite: 19, 20, 21]`, `[span_1](start_span)`, `[span_1](end_span)`, text wrapped in `<mark>` tags
+- `<grok-card data-id="..." data-type="citation_card">`, `grok_render_citation_card_json=`
+- `【85†L261-269】`, `[attached_file:1]`, `[web:1]`, a URL containing `ppl-ai-file-upload`
+- `:::writing{variant="document" id="68427"}` with a closing `:::`, a stray `↩` beside a footnote
 
-**Stray Markdown.** Literal `**asterisks**`, `##` headings, `---` rules, or `[text](url)` links in a destination that does not render Markdown, such as an email. Convert them to the destination's formatting.
+**Tracking parameters.** `utm_source=openai`, `utm_source=chatgpt.com`, `utm_source=copilot.com`, or `referrer=grok.com` on a link. Strip the parameter and list the link for the user to confirm.
 
-## References and links
+**Stray Markdown.** Literal `**asterisks**`, `##` headings, `---` rules, or `[text](url)` links in a destination that does not render Markdown, such as an email. Convert them to the destination's formatting. A pasted answer with no destination named keeps its Markdown.
 
-**Unverifiable references.** A citation or link that fails: a dead link, a DOI or ISBN that fails, a DOI that opens an unrelated paper, a book cited without a page, or a rule or document quoted for something it does not say. Check what your tools allow. List each failure, and each reference you could not check, under Needs from you or To verify. Leave every reference in place and unchanged, apart from a stripped tracking parameter.
+**References and links.** Leave every one in place and unchanged, apart from a stripped tracking parameter.
 
-## Replies and change notes
+## Messages
 
-For emails, comments, review responses, commit messages, and changelogs. An edit of a reply also follows `replies.md`.
+For emails, comments, and replies.
 
 **Customer-service voice.** "I hope this message finds you well," "I understand the importance of." A stock apology stays as worded.
 
 **Canned assurance.** "Ensuring compliance with the style guide," "all claims are verified," a cover note telling the reviewer the piece qualifies. Vouch test: strike words of care, sympathy, effort, priority, quality, and intent. Cut a sentence left with no step by the writer ("I acted in good faith"). Keep any step left ("We are urgently investigating"), as vague as written.
 
-**Unanchored replies.** A reply that would fit any message, or that sets a point aside without answering it: asking "which specific areas need improvement?" after the critic named them, or calling a stated concern speculation. Answer the point, or Refer and ask (`replies.md`).
-
-**Canned change notes.** "Improved clarity, flow, and readability," "revised while preserving the original meaning." Say what changed, as plainly as "Fix the date in the pricing table." Write What changed to this standard.
-
 ## Workflow
 
-1. Open `eval.md`, and `replies.md` when the draft is a reply. Then read the full draft.
-2. Detect: run the rule pass in `signs.md`, complete only when every rule has a note: its hits, or "none". Then take its other two steps and check the report against `eval.md`.
-3. Edit: identify the core point and the voice traits to preserve. If you cannot find the point, ask the user.
-4. Make the minimum effective changes. Collect every missing specific, open placeholder, and unchecked reference for Needs from you.
-5. Check the result against `eval.md`, fix any failed check, and check again. After two rounds, name any check that still fails.
-6. Last, test the whole output of an edit, What changed and Needs from you included, and fix what fails. It holds one edited draft, or none under questions first, and no alternative, conditional, optional, or example version of the draft or of any line. Whatever depends on something the writer has not stated is a question under Needs from you, never text to paste. In each changed sentence of the draft, each noun, verb, and number is in the draft or the user's own statements, or is the plain word that means the same as the single draft word it replaces ("has" for "features"), or in a reply marked as theirs. A vague phrase or triad item with no fact behind it gets no stand-in, not even one plainer noun. No greeting, thanks, sign-off, heading, bullet, or bold is new unless the user asked for it. Nothing is admitted, conceded, apologized for, or promised beyond the writer's words. What changed explains every cut. In a reply, each sentence is one kind: Refer, State, or Report. One that fits none or mixes two fails, a bottom line included: split it or ask. Each draft apology and promise is still there as worded.
+1. Open `eval.md`. Then read the full draft.
+2. Identify the core point and the voice traits to preserve.
+3. Make the minimum effective changes. Collect every open placeholder and missing specific for Needs from you, and keep the two questions that matter most.
+4. Check the result against `eval.md`, fix any failed check, and check again. After two rounds, name any check that still fails.
+5. Last, test the whole output, What changed and Needs from you included, and fix what fails. It holds one edited draft, and no alternative, conditional, optional, or example version of the draft or of any line. Whatever depends on something the writer has not stated is a question under Needs from you, never text to paste. In each changed sentence of the draft, each noun, verb, and number is in the draft or the user's own statements, or is the plain word that means the same as the single draft word it replaces ("has" for "features"). A vague phrase or triad item with no fact behind it gets no stand-in, not even one plainer noun. No greeting, thanks, sign-off, heading, bullet, or bold is new unless the user asked for it. Nothing is admitted, conceded, apologized for, or promised beyond the writer's words. Each draft apology and promise is still there as worded. What changed explains every cut.
 
 ## Source and licence
 
-Reading the signs, Chatbot leftovers, References and links, Replies and change notes, the patterns and words that [no-ai-slop](https://github.com/petergyang/no-ai-slop) lacks, and examples added to its rules and principles are adapted from text by Wikipedia contributors, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), its [Style](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Style) and [Markup](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Markup) subpages, [Signs of AI use in comments](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_use_in_comments), [Don't be quick to assume](https://en.wikipedia.org/wiki/Wikipedia:Don%27t_be_quick_to_assume_that_text_is_AI-generated), [Large language models](https://en.wikipedia.org/wiki/Wikipedia:Large_language_models), and [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup). The rest is MIT: see the [repository](https://github.com/Dacomis/no-ai-writing-signs).
+Reading the signs, Chatbot leftovers, Messages, the standard for What changed, the patterns and words that [no-ai-slop](https://github.com/petergyang/no-ai-slop) lacks, and examples added to its rules and principles are adapted from text by Wikipedia contributors, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), its [Style](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Style) and [Markup](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Markup) subpages, [Signs of AI use in comments](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_use_in_comments), [Don't be quick to assume](https://en.wikipedia.org/wiki/Wikipedia:Don%27t_be_quick_to_assume_that_text_is_AI-generated), [Large language models](https://en.wikipedia.org/wiki/Wikipedia:Large_language_models), and [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup). The rest is MIT: see the [repository](https://github.com/Dacomis/no-ai-writing-signs).
